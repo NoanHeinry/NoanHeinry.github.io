@@ -41,6 +41,15 @@
     font-display: swap;
 }
 
+/* Horloge de l'écran verrouillé : Inter (dans l'esprit de SF Pro, la police des iPhone) */
+@font-face {
+    font-family: 'Inter';
+    src: url('fonts/inter.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* Étiquettes et code : Geist Mono */
 @font-face {
     font-family: 'Geist Mono';
@@ -163,7 +172,6 @@ button {
 h1, h2, h3,
 .window-content h2,
 .window-content h3,
-.ls-time,
 .ls-name,
 .profile-name {
     font-family: var(--brand);
@@ -2664,17 +2672,19 @@ details.but-section > :not(summary) {
 }
 
 .ls-date {
+    font-family: 'Inter', var(--font);
     font-size: clamp(1rem, 1.5vw, 1.3rem);
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-2);
 }
 
 .ls-time {
+    font-family: 'Inter', var(--font);
     font-size: clamp(5.5rem, 15vw, 11.5rem);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 0.95;
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    font-variant-numeric: proportional-nums;
 }
 
 .ls-user {
