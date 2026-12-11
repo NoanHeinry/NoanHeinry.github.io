@@ -26,7 +26,7 @@
     <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
-    <link rel="stylesheet" href="style.css?v=20261211e" />
+    <link rel="stylesheet" href="style.css?v=20261211f" />
 </head>
 <body>
     
@@ -124,7 +124,7 @@
                 <span class="command-hint">CTRL + K</span>
                 <ul class="search-results" id="search-results" role="listbox" hidden></ul>
             </div>
-            <button type="button" class="quick-btn" data-open="summary"><i class="fa-solid fa-bolt"></i> Short on time? 30-second summary</button>
+            <button type="button" class="quick-btn" data-open="summary"><i class="fa-solid fa-bolt"></i> 30-second summary</button>
         </div>
 
         <div class="system-widget">
@@ -1067,22 +1067,22 @@
     </div>
 
     <div class="taskbar">
-        <button type="button" class="start-btn" aria-haspopup="true" aria-expanded="false" aria-controls="start-menu"><i class="fa-brands fa-windows"></i> Start</button>
+        <button type="button" class="start-btn" aria-haspopup="true" aria-expanded="false" aria-controls="start-menu" aria-label="Start menu" data-tip="Start menu"><i class="fa-brands fa-windows"></i></button>
         <div class="taskbar-divider"></div>
-        <button type="button" class="task-btn" onclick="openWindow('summary')"><i class="fa-solid fa-bolt"></i> Summary</button>
-        <button type="button" class="task-btn" onclick="openWindow('about')"><i class="fa-solid fa-user-astronaut"></i> Info</button>
-        <button type="button" class="task-btn" onclick="openWindow('projects')"><i class="fa-solid fa-rocket"></i> Projects</button>
-        <button type="button" class="task-btn" onclick="openWindow('stage')"><i class="fa-solid fa-briefcase"></i> Internship</button>
-        <button type="button" class="task-btn" onclick="openWindow('skills')"><i class="fa-solid fa-laptop-code"></i> Skills</button>
-        <button type="button" class="task-btn" onclick="openWindow('but-info')"><i class="fa-solid fa-graduation-cap"></i> Degree</button>
-        <button type="button" class="task-btn" onclick="openWindow('contact')"><i class="fa-solid fa-envelope"></i> Contact</button>
-        <button type="button" class="task-btn is-desktop-only" onclick="openWindow('terminal')"><i class="fa-solid fa-terminal"></i> Terminal</button>
+        <button type="button" class="task-btn" onclick="openWindow('summary')" aria-label="Summary" data-tip="Summary"><i class="fa-solid fa-bolt"></i></button>
+        <button type="button" class="task-btn" onclick="openWindow('about')" aria-label="About me" data-tip="About me"><i class="fa-solid fa-user-astronaut"></i></button>
+        <button type="button" class="task-btn" onclick="openWindow('projects')" aria-label="Projects" data-tip="Projects"><i class="fa-solid fa-rocket"></i></button>
+        <button type="button" class="task-btn" onclick="openWindow('stage')" aria-label="Internship" data-tip="Internship"><i class="fa-solid fa-briefcase"></i></button>
+        <button type="button" class="task-btn" onclick="openWindow('skills')" aria-label="Skills" data-tip="Skills"><i class="fa-solid fa-laptop-code"></i></button>
+        <button type="button" class="task-btn" onclick="openWindow('but-info')" aria-label="Degree" data-tip="Degree"><i class="fa-solid fa-graduation-cap"></i></button>
+        <button type="button" class="task-btn" onclick="openWindow('contact')" aria-label="Contact" data-tip="Contact"><i class="fa-solid fa-envelope"></i></button>
+        <button type="button" class="task-btn is-desktop-only" onclick="openWindow('terminal')" aria-label="Terminal" data-tip="Terminal"><i class="fa-solid fa-terminal"></i></button>
         <div class="clock" id="clock">12:00</div>
-        <button type="button" class="task-btn lock-btn" data-lock aria-label="Lock" title="Lock"><i class="fa-solid fa-lock"></i></button>
+        <button type="button" class="task-btn lock-btn" data-lock aria-label="Lock" data-tip="Lock"><i class="fa-solid fa-lock"></i></button>
     </div>
 
-    <script src="script.js?v=20261211e"></script>
-    <script src="life.js?v=20261211e"></script>
-    <script src="terminal.js?v=20261211e"></script>
+    <script src="script.js?v=20261211f"></script>
+    <script src="life.js?v=20261211f"></script>
+    <script src="terminal.js?v=20261211f"></script>
 </body>
 </html>

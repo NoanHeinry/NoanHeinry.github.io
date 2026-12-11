@@ -2072,12 +2072,15 @@ details.but-section > :not(summary) {
 }
 
 .start-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    width: 40px;
     height: 34px;
     margin-right: 6px;
-    padding: 0 14px;
+    padding: 0;
     border: none;
     border-radius: var(--r-md);
     background: var(--accent);
@@ -2108,9 +2111,11 @@ details.but-section > :not(summary) {
     position: relative;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+    width: 40px;
     height: 36px;
-    padding: 0 12px;
+    padding: 0;
     border: none;
     border-radius: var(--r-md);
     background: transparent;
@@ -2170,6 +2175,50 @@ details.but-section > :not(summary) {
     font-weight: 500;
     color: var(--text-2);
     font-variant-numeric: tabular-nums;
+}
+
+/* Barre des tâches en icônes seules : le nom apparaît au survol */
+.task-btn i,
+.start-btn i {
+    font-size: 1.05rem;
+}
+
+[data-tip]::before {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 10px);
+    padding: 5px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.15s, transform 0.15s var(--ease);
+}
+
+[data-tip]:hover::before,
+[data-tip]:focus-visible::before {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.start-btn[aria-expanded="true"]::before {
+    opacity: 0;
+}
+
+/* Sur écran tactile, pas d'infobulle (le survol n'existe pas) */
+@media (hover: none) {
+    [data-tip]::before {
+        display: none;
+    }
 }
 
 /* ---------- 10. MENU DÉMARRER ---------- */
@@ -2787,16 +2836,6 @@ body.is-ready .taskbar {
 }
 
 /* Écrans moyens : la barre des tâches ne garde que les icônes */
-@media (min-width: 769px) and (max-width: 1100px) {
-    .task-btn {
-        padding: 0 12px;
-        font-size: 0;
-    }
-
-    .task-btn i {
-        font-size: 1rem;
-    }
-}
 
 /* Le widget est décoratif : masqué quand il chevaucherait le centre */
 @media (max-width: 1180px) {
