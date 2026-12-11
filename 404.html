@@ -12,9 +12,9 @@
     <!-- Page autonome : styles intégrés pour fonctionner quelle que soit l'adresse demandée -->
     <style>
         /* Adresses absolues : la page est servie pour n'importe quel chemin inconnu */
-        @font-face { font-family: 'Geist'; src: url('/fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: 'Red Hat Text'; src: url('/fonts/red-hat-text.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
         @font-face { font-family: 'Geist Mono'; src: url('/fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-        @font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+        @font-face { font-family: 'Barlow Condensed'; src: url('/fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
         :root {
             --surface: #17121f;
@@ -45,7 +45,7 @@
             padding: 24px 16px;
             background: #0e0a16;
             color: var(--text);
-            font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Red Hat Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
@@ -95,7 +95,7 @@
 
         h1 {
             margin: 0 0 10px;
-            font-family: 'Space Grotesk', 'Geist', sans-serif;
+            font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
             font-size: 1.75rem;
             font-weight: 700;
             letter-spacing: -0.01em;
