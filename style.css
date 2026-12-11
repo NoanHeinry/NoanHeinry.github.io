@@ -2675,3 +2675,14 @@ body.is-ready .taskbar {
         display: none;
     }
 }
+
+/* Liste des TD et TP dans une fiche projet */
+.window-content .project-tp-list {
+    margin: 0 0 12px;
+}
+
+.window-content .project-tp-list li {
+    margin-bottom: 5px;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}

@@ -185,6 +185,7 @@
                 <ul class="project-tags summary-tags">
                     <li>PHP</li>
                     <li>JavaScript</li>
+                    <li>TypeScript</li>
                     <li>React</li>
                     <li>WordPress</li>
                     <li>Python</li>
@@ -311,19 +312,22 @@
                                 alt="Capture de Parquet : la page des matchs du jour avec les scores en direct et le classement"
                                 width="880" height="556" loading="lazy" decoding="async"></div>
                         <div class="project-info">
-                            <p class="project-meta"><span class="project-badge">Nouveau</span> Projet personnel, 2026
-                            </p>
+                            <p class="project-meta"><span class="project-badge">Nouveau</span> Projet personnel, 2026</p>
                             <h3>Parquet</h3>
                             <p class="project-desc">Tableau de bord NBA en direct doublé d'une encyclopédie, en français
                                 : scores en temps réel, box scores, carte des tirs, fiches des 30 franchises et de plus
-                                de 5&nbsp;000 joueurs. Serveur Python avec cache SQLite, graphiques SVG faits main et
-                                tests automatisés.</p>
+                                de 5&nbsp;000 joueurs, comparateur, tableau des playoffs et jeu « Qui est-ce ? ».
+                                Serveur Python avec cache SQLite, graphiques SVG faits main, application installable
+                                (PWA) et utilisable sur Android. Une pipeline GitHub Actions lance les tests unitaires et
+                                les tests d'interface avant chaque déploiement automatique.</p>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies">
                                     <li>Python</li>
                                     <li>JavaScript</li>
                                     <li>SQLite</li>
                                     <li>SVG</li>
+                                    <li>PWA</li>
+                                    <li>GitHub Actions</li>
                                 </ul>
                                 <a href="https://github.com/NoanHeinry/parquet-nba" target="_blank"
                                     rel="noopener noreferrer" class="btn"><i class="fa-brands fa-github"></i> Code
@@ -346,6 +350,74 @@
                                 </ul>
                                 <button type="button" class="btn" onclick="openWindow('life')"><i
                                         class="fa-solid fa-play"></i> Jouer</button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-row" id="proj-quality">
+                        <div class="project-visual is-icon" aria-hidden="true"><i
+                                class="fa-solid fa-clipboard-check"></i></div>
+                        <div class="project-info">
+                            <p class="project-meta">Projet universitaire en équipe de 3, BUT 3, 2026</p>
+                            <h3>Code Quality &amp; Testing</h3>
+                            <p class="project-desc">Mise en place d'outils de qualité de code sur une petite application
+                                e-commerce (React et API Express avec SQLite) : Prettier et ESLint, tests Jest avec
+                                seuils de couverture, hooks Git avec Husky et lint-staged, audits Lighthouse CI.
+                                Branche principale protégée, pull requests et Conventional Commits.</p>
+                            <div class="project-foot">
+                                <ul class="project-tags" aria-label="Technologies">
+                                    <li>TypeScript</li>
+                                    <li>React</li>
+                                    <li>Express</li>
+                                    <li>Jest</li>
+                                    <li>ESLint</li>
+                                    <li>Tailwind CSS</li>
+                                </ul>
+                                <a href="https://github.com/xChihab/code-quality-testing-evaluation" target="_blank"
+                                    rel="noopener noreferrer" class="btn"><i class="fa-brands fa-github"></i> Code
+                                    source</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-row" id="proj-but3">
+                        <div class="project-visual is-icon" aria-hidden="true"><i class="fa-solid fa-flask"></i></div>
+                        <div class="project-info">
+                            <p class="project-meta">TD et TP, BUT 3, 2026</p>
+                            <h3>Travaux pratiques de 3e année</h3>
+                            <ul class="project-tp-list">
+                                <li><i class="fa-solid fa-database"></i><span><strong>Bases de données (R5.10)</strong> :
+                                        transactions SQLite, Redis pour les sessions, le cache, la limitation de débit
+                                        et le temps réel, moteur de recherche avec Elasticsearch, le tout sous
+                                        Docker.</span></li>
+                                <li><i class="fa-solid fa-brain"></i><span><strong>Machine learning (R5.12)</strong> :
+                                        régressions, KNN, arbres, Naive Bayes, ensemble learning, pipelines et
+                                        sélection de modèles avec scikit-learn, sur un jeu de données NBA.</span></li>
+                                <li><i class="fa-solid fa-robot"></i><span><strong>IA générative (R5.05,
+                                            R5.12)</strong> : context engineering, sorties structurées, RAG et un agent
+                                        conversationnel avec outils sous Google ADK (Gemini).</span></li>
+                                <li><i class="fa-solid fa-vial"></i><span><strong>Tests (R5.04, R5.07)</strong> : tests
+                                        de bout en bout avec Robot Framework et Selenium (comptes, panier, recherche),
+                                        tests de charge avec JMeter, ESLint et Prettier.</span></li>
+                                <li><i class="fa-solid fa-route"></i><span><strong>Aide à la décision (R5.11)</strong> :
+                                        problème du voyageur de commerce en Java : force brute,
+                                        séparation et évaluation, programmation dynamique, plus proche voisin,
+                                        algorithme génétique et colonie de fourmis, comparés par un banc
+                                        d'essai.</span></li>
+                                <li><i class="fa-solid fa-shield-halved"></i><span><strong>Cybersécurité
+                                            (R5.08)</strong> : challenge web de type CTF à exploiter dans un conteneur
+                                        Docker.</span></li>
+                                <li><i class="fa-brands fa-gitlab"></i><span><strong>GitLab (R5.09)</strong> :
+                                        pipeline GitLab CI pour une application en Docker Compose
+                                        et présentation en équipe d'un cours sur GitLab.</span></li>
+                            </ul>
+                            <div class="project-foot">
+                                <ul class="project-tags" aria-label="Technologies">
+                                    <li>Python</li>
+                                    <li>Redis</li>
+                                    <li>Elasticsearch</li>
+                                    <li>scikit-learn</li>
+                                    <li>Robot Framework</li>
+                                    <li>Java</li>
+                                </ul>
                             </div>
                         </div>
                     </article>
@@ -643,9 +715,9 @@
                 <div class="skill-category">
                     <h3><i class="fa-solid fa-code"></i> Langages de programmation</h3>
                     <div class="skill-grid">
-                        <button type="button" class="skill-card" data-used="proj-parquet proj-life"><i
+                        <button type="button" class="skill-card" data-used="proj-parquet proj-life proj-but3"><i
                                 class="devicon-python-plain colored"></i><span>Python</span></button>
-                        <button type="button" class="skill-card" data-used="proj-morphalla cours"><i
+                        <button type="button" class="skill-card" data-used="proj-morphalla cours proj-but3"><i
                                 class="devicon-java-plain colored"></i><span>Java</span></button>
                         <button type="button" class="skill-card" data-used="cours"><i
                                 class="devicon-c-plain colored"></i><span>C</span></button>
@@ -656,6 +728,8 @@
                         <button type="button" class="skill-card"
                             data-used="proj-parquet proj-life mission-yao portfolio"><i
                                 class="devicon-javascript-plain colored"></i><span>JavaScript</span></button>
+                        <button type="button" class="skill-card" data-used="proj-quality"><i
+                                class="devicon-typescript-plain colored"></i><span>TypeScript</span></button>
                         <button type="button" class="skill-card" data-used="proj-android"><i
                                 class="devicon-kotlin-plain colored"></i><span>Kotlin</span></button>
                     </div>
@@ -670,10 +744,14 @@
                                 class="devicon-css3-plain colored"></i><span>CSS3</span></button>
                         <button type="button" class="skill-card" data-used="stage"><i
                                 class="devicon-sass-original colored"></i><span>SCSS</span></button>
-                        <button type="button" class="skill-card" data-used="mission-spot"><i
+                        <button type="button" class="skill-card" data-used="mission-spot proj-quality"><i
                                 class="devicon-react-original colored"></i><span>React</span></button>
-                        <button type="button" class="skill-card" data-used="stage"><i
+                        <button type="button" class="skill-card" data-used="stage proj-quality"><i
                                 class="devicon-nodejs-plain colored"></i><span>Node.js</span></button>
+                        <button type="button" class="skill-card" data-used="proj-quality"><i
+                                class="devicon-express-original"></i><span>Express</span></button>
+                        <button type="button" class="skill-card" data-used="proj-quality"><i
+                                class="devicon-tailwindcss-original colored"></i><span>Tailwind CSS</span></button>
                         <button type="button" class="skill-card" data-used="mission-spot mission-r2 mission-yao"><i
                                 class="devicon-wordpress-plain colored"></i><span>WordPress</span></button>
                         <button type="button" class="skill-card" data-used="cours"><i
@@ -690,8 +768,12 @@
                                 class="devicon-mysql-plain colored"></i><span>MySQL</span></button>
                         <button type="button" class="skill-card" data-used="cours"><i
                                 class="devicon-mariadb-original colored"></i><span>MariaDB</span></button>
-                        <button type="button" class="skill-card" data-used="proj-parquet"><i
+                        <button type="button" class="skill-card" data-used="proj-parquet proj-quality proj-but3"><i
                                 class="devicon-sqlite-plain colored"></i><span>SQLite</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-redis-plain colored"></i><span>Redis</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-elasticsearch-plain colored"></i><span>Elasticsearch</span></button>
                         <button type="button" class="skill-card" data-used="cours"><i
                                 class="devicon-mongodb-plain colored"></i><span>MongoDB</span></button>
                     </div>
@@ -702,12 +784,14 @@
                     <div class="skill-grid">
                         <button type="button" class="skill-card" data-used="proj-ecogest stage portfolio"><i
                                 class="devicon-git-plain colored"></i><span>Git</span></button>
-                        <button type="button" class="skill-card" data-used="proj-parquet proj-morphalla stage"><i
+                        <button type="button" class="skill-card" data-used="proj-parquet proj-quality proj-morphalla stage"><i
                                 class="devicon-github-original"></i><span>GitHub</span></button>
-                        <button type="button" class="skill-card" data-used="stage"><i
+                        <button type="button" class="skill-card" data-used="proj-parquet stage"><i
                                 class="devicon-githubactions-plain colored"></i><span>GitHub Actions</span></button>
-                        <button type="button" class="skill-card" data-used="cours"><i
+                        <button type="button" class="skill-card" data-used="cours proj-but3"><i
                                 class="devicon-docker-plain colored"></i><span>Docker</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-gitlab-plain colored"></i><span>GitLab CI</span></button>
                         <button type="button" class="skill-card" data-used="stage"><i
                                 class="devicon-composer-line colored"></i><span>Composer</span></button>
                         <button type="button" class="skill-card" data-used="proj-ecogest"><i
@@ -716,6 +800,40 @@
                                 class="devicon-linux-plain"></i><span>Linux</span></button>
                         <button type="button" class="skill-card" data-used="cours"><i
                                 class="devicon-figma-plain colored"></i><span>Figma</span></button>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fa-solid fa-vial-circle-check"></i> Tests et qualité du code</h3>
+                    <div class="skill-grid">
+                        <button type="button" class="skill-card" data-used="proj-quality"><i
+                                class="devicon-jest-plain colored"></i><span>Jest</span></button>
+                        <button type="button" class="skill-card" data-used="proj-parquet"><i
+                                class="devicon-python-plain colored"></i><span>unittest</span></button>
+                        <button type="button" class="skill-card" data-used="proj-quality"><i
+                                class="devicon-eslint-original colored"></i><span>ESLint et Prettier</span></button>
+                        <button type="button" class="skill-card" data-used="proj-quality"><i
+                                class="fa-solid fa-gauge-high skill-fa"></i><span>Lighthouse CI</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-selenium-original colored"></i><span>Robot Framework et Selenium</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="fa-solid fa-gauge skill-fa"></i><span>JMeter</span></button>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fa-solid fa-brain"></i> IA et données</h3>
+                    <div class="skill-grid">
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-scikitlearn-plain colored"></i><span>scikit-learn</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-pandas-plain colored"></i><span>pandas</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="devicon-jupyter-plain colored"></i><span>Jupyter</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="fa-solid fa-wand-magic-sparkles skill-fa"></i><span>LLM et RAG</span></button>
+                        <button type="button" class="skill-card" data-used="proj-but3"><i
+                                class="fa-brands fa-google skill-fa"></i><span>Google ADK</span></button>
                     </div>
                 </div>
 
