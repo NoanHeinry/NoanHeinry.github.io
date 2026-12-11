@@ -205,11 +205,11 @@ h1, h2, h3,
     top: 50%;
     transform: translate(-50%, -50%);
     margin-left: 0.15em;
-    font: 200 11.5vw/1 'Inter', sans-serif;
+    font: 700 11.5vw/1 'Inter', sans-serif;
     letter-spacing: 0.3em;
     white-space: nowrap;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(185, 154, 248, 0.18);
+    -webkit-text-stroke: 1.5px rgba(185, 154, 248, 0.2);
     pointer-events: none;
     user-select: none;
 }
