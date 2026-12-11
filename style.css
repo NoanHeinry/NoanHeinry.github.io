@@ -281,6 +281,41 @@ h1, h2, h3,
     transform: scale(0.95);
 }
 
+
+/* Icônes du bureau : dossiers « feuille qui dépasse » et icônes en couleur Fluent (Microsoft, licence MIT) */
+.ico { display: block; flex: none; width: 1.15em; height: 1.15em; }
+.icon-img .ico { width: 26px; height: 26px; color: var(--text); }
+.task-btn .ico, .start-btn .ico { width: 19px; height: 19px; }
+.start-app .ico { width: 19px; height: 19px; color: var(--accent); }
+.icon-img { position: relative; width: 60px; height: 50px; background: transparent; border: none; border-radius: 0; perspective: 220px; }
+.icon-img::before, .icon-img::after { content: ''; position: absolute; inset: 0; background: no-repeat 0 0 / 100% 100%; transition: transform .35s var(--ease); }
+.icon-img::before { background-image: var(--back); }
+.icon-img::after { background-image: var(--front); transform-origin: 50% 100%; }
+.icon-img .ico { position: relative; z-index: 1; width: 22px; height: 22px; margin-top: 13px; color: var(--ic); stroke-width: 1.8; transition: transform .35s var(--ease); }
+.icon:hover .icon-img, .icon:focus-visible .icon-img { background: transparent; border-color: transparent; }
+.icon:hover .icon-img::after, .icon:focus-visible .icon-img::after { transform: rotateX(-32deg); }
+.icon:hover .icon-img .ico, .icon:focus-visible .icon-img .ico { transform: translateY(3px) scale(.94); }
+.icon-img:has(.ico-summary) { width: 44px; height: 54px; }
+.icon-img:has(.ico-summary) .ico { margin-top: 0; }
+.icon-img:has(.ico-terminal) { width: 58px; height: 46px; }
+.icon-img:has(.ico-terminal) .ico { margin-top: 10px; }
+.icon:hover .icon-img:is(:has(.ico-summary), :has(.ico-terminal))::after { transform: none; }
+.icon:hover .icon-img:is(:has(.ico-summary), :has(.ico-terminal)) .ico { transform: none; }
+.icon:hover .icon-img:has(.ico-summary) { transform: translateY(-3px) rotate(-4deg); }
+@media (max-width: 768px) { .icon-img { width: 54px; height: 45px; } .icon-img .ico { width: 20px; height: 20px; margin-top: 11px; }
+  .icon-img:has(.ico-summary) { width: 38px; height: 47px; } .icon-img:has(.ico-terminal) { width: 52px; height: 41px; } }
+.icon-img { --back: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2250%22%20viewBox%3D%220%200%2060%2050%22%3E%3Cpath%20d%3D%22M3%200H21a3%203%200%200%201%202.3%201.1L27.5%206H57a3%203%200%200%201%203%203V47a3%203%200%200%201-3%203H3a3%203%200%200%201-3-3V3a3%203%200%200%201%203-3Z%22%20fill%3D%22%233d3063%22/%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%2248%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23ede9f6%22/%3E%3Crect%20x%3D%2211%22%20y%3D%229%22%20width%3D%2224%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22%23b9b0cc%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2214%22%20width%3D%2234%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22%23b9b0cc%22/%3E%3C/svg%3E"); --front: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2250%22%20viewBox%3D%220%200%2060%2050%22%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%2260%22%20height%3D%2237%22%20rx%3D%223%22%20fill%3D%22%236b56b8%22/%3E%3C/svg%3E"); --ic: #f1ecff; }
+.icon-img:has(.ico-summary) { --back: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2254%22%20viewBox%3D%220%200%2044%2054%22%3E%3Cpath%20d%3D%22M3%200H30L44%2014V51a3%203%200%200%201-3%203H3a3%203%200%200%201-3-3V3a3%203%200%200%201%203-3Z%22%20fill%3D%22%23ede9f6%22/%3E%3Crect%20x%3D%228%22%20y%3D%2242%22%20width%3D%2228%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22%23b9b0cc%22/%3E%3Crect%20x%3D%228%22%20y%3D%2247%22%20width%3D%2220%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22%23b9b0cc%22/%3E%3C/svg%3E"); --front: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2254%22%20viewBox%3D%220%200%2044%2054%22%3E%3Cpath%20d%3D%22M30%200V11a3%203%200%200%200%203%203H44Z%22%20fill%3D%22%23b9b0cc%22/%3E%3C/svg%3E"); --ic: #1b1030; }
+.icon-img:has(.ico-terminal) { --back: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2258%22%20height%3D%2246%22%20viewBox%3D%220%200%2058%2046%22%3E%3Crect%20x%3D%22.5%22%20y%3D%22.5%22%20width%3D%2257%22%20height%3D%2245%22%20rx%3D%223%22%20fill%3D%22%231a1426%22%20stroke%3D%22%23463a60%22/%3E%3Cpath%20d%3D%22M3%200H55a3%203%200%200%201%203%203V10H0V3a3%203%200%200%201%203-3Z%22%20fill%3D%22%23b99af8%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%225%22%20r%3D%221.5%22%20fill%3D%22%231b1030%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%225%22%20r%3D%221.5%22%20fill%3D%22%231b1030%22/%3E%3C/svg%3E"); --front: none; --ic: var(--accent); }
+.icon-img .ico.ico-color { width: 26px; height: 26px; margin-top: 12px; }
+.icon-img:has(.ico-summary) .ico.ico-color { width: 24px; height: 24px; margin-top: 0; }
+.icon-img:has(.ico-terminal) .ico.ico-color { width: 24px; height: 24px; margin-top: 10px; }
+.task-btn .ico.ico-color { width: 21px; height: 21px; opacity: .8; transition: opacity .2s, transform .2s; }
+.task-btn:hover .ico.ico-color, .task-btn.is-active .ico.ico-color { opacity: 1; }
+.start-btn .ico.ico-color { width: 21px; height: 21px; }
+.start-app .ico.ico-color { width: 22px; height: 22px; }
+@media (max-width: 768px) { .icon-img .ico.ico-color { width: 24px; height: 24px; margin-top: 10px; } }
+
 /* ---------- 4. CENTRE DE L'ÉCRAN ---------- */
 
 .center-screen {
@@ -2862,11 +2897,6 @@ body.is-ready .taskbar {
     .desktop-icons {
         gap: 4px 6px;
     }
-
-    .icon-img {
-        width: 46px;
-        height: 46px;
-    }
 }
 
 /* Écrans moyens : la barre des tâches ne garde que les icônes */
@@ -2900,9 +2930,6 @@ body.is-ready .taskbar {
     }
 
     .icon-img {
-        width: 46px;
-        height: 46px;
-        border-radius: var(--r-md);
         margin-bottom: 4px;
     }
 
