@@ -460,7 +460,7 @@
             const b = document.createElement('button');
             b.type = 'button';
             b.className = 'start-app';
-            b.innerHTML = icon.querySelector('.icon-img').innerHTML;
+            b.appendChild(icon.querySelector('.icon-img').cloneNode(true));
             const label = document.createElement('span');
             label.textContent = icon.textContent.trim();
             b.appendChild(label);
