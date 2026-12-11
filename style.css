@@ -50,6 +50,15 @@
     font-display: swap;
 }
 
+/* Logo NOANOS du bureau : Instrument Serif */
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('fonts/instrument-serif.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* Étiquettes et code : Geist Mono */
 @font-face {
     font-family: 'Geist Mono';
@@ -205,6 +214,22 @@ h1, h2, h3,
     background: var(--dots);
 }
 
+/* Le nom rappelé en très grand derrière le bureau, en simple contour */
+.bg-layer::after {
+    content: 'NOANOS';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font: 400 32vw/1 'Instrument Serif', serif;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(185, 154, 248, 0.16);
+    pointer-events: none;
+    user-select: none;
+}
+
 /* Icônes du bureau */
 .desktop-icons {
     position: absolute;
@@ -278,17 +303,23 @@ h1, h2, h3,
 
 .hero-logo {
     margin-bottom: 28px;
-    font-family: var(--brand);
-    font-size: clamp(3.4rem, 8vw, 6rem);
-    font-weight: 700;
-    letter-spacing: 0;
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(4rem, 9vw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
     line-height: 1;
     color: var(--text);
     user-select: none;
 }
 
+/* « OS » dans un bloc violet, comme une étiquette */
 .hero-logo .highlight {
-    color: var(--accent);
+    display: inline-block;
+    margin-left: 0.06em;
+    padding: 0.04em 0.14em 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    line-height: 0.95;
 }
 
 .search-bar {
