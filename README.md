@@ -16,7 +16,7 @@ Portfolio en ligne au style « système d'exploitation » : **https://noanheinry
 | `terminal.js` | Fenêtre Terminal et ses commandes (`help`, `whoami`, `neofetch`, `cv`, `lock`…) |
 | `404.html` | Page d'erreur au style NoanOS, servie par GitHub Pages pour toute adresse inconnue |
 | `documents/` | CV et présentations de projets (PDF) |
-| `fonts/` | Polices du site (Barlow Condensed, Red Hat Text, Inter, Geist Mono) et leurs licences |
+| `fonts/` | Polices du site (Space Mono, Red Hat Text, Inter, Geist Mono) et leurs licences |
 | `images/` | Photos, captures de projets et images d'aperçu pour le partage (`og-image.jpg`, `og-image-en.jpg`) |
 
 ## Astuces
@@ -34,7 +34,7 @@ Portfolio en ligne au style « système d'exploitation » : **https://noanheinry
 - Écran verrouillé d'accueil : on arrive face à l'appareil vu de l'extérieur, en 3D (un écran, ou un téléphone en portrait). Un clic ou une touche fait entrer dans l'écran, puis il se déverrouille sur le bureau. Il n'apparaît tout seul qu'une fois par session, et jamais sur un lien direct vers une fenêtre. Ces transitions sont jouées même si le système demande de réduire les animations, puisque c'est le visiteur qui les déclenche.
 - Retour à l'écran verrouillé : icône cadenas à droite de la barre des tâches, « Verrouiller » dans le menu Start, ou la commande `lock` du Terminal.
 - Style plat : surfaces pleines, bordures de 1 px et coins peu arrondis, sans ombre, halo, flou ni reflet (sauf dans la scène 3D de l'accueil).
-- Polices hébergées avec le site, dans `fonts/` : Barlow Condensed pour les titres, Red Hat Text pour le texte, Inter pour l'horloge de l'écran verrouillé et le logo NOANOS du bureau, Geist Mono pour les étiquettes (licence SIL OFL).
+- Polices hébergées avec le site, dans `fonts/` : Space Mono pour les titres, Red Hat Text pour le texte, Inter pour l'horloge de l'écran verrouillé et le logo NOANOS du bureau, Geist Mono pour les étiquettes (licence SIL OFL).
 - Bureau façon système d'exploitation : des dossiers « feuille qui dépasse », un fichier pour le résumé et une fenêtre pour le terminal, dessinés en SVG, sans pictogramme. La barre des tâches affiche le nom des fenêtres en texte.
 - Lien direct vers une fenêtre : ajouter son identifiant après `#`, par exemple `index.html#projects`
   (`summary`, `about`, `projects`, `life`, `stage`, `skills`, `but-info`, `contact`, `terminal`).

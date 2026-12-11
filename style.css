@@ -7,27 +7,19 @@
 
 /* ---------- 0. POLICES (hébergées avec le site, licence SIL OFL : voir fonts/) ---------- */
 
-/* Titres : Barlow Condensed */
+/* Titres : Space Mono (400 et 700 ; les graisses intermédiaires prennent la plus proche) */
 @font-face {
-    font-family: 'Barlow Condensed';
-    src: url('fonts/barlow-condensed-500.woff2') format('woff2');
-    font-weight: 500;
+    font-family: 'Space Mono';
+    src: url('fonts/space-mono-400.woff2') format('woff2');
+    font-weight: 400 500;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: 'Barlow Condensed';
-    src: url('fonts/barlow-condensed-600.woff2') format('woff2');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Barlow Condensed';
-    src: url('fonts/barlow-condensed-700.woff2') format('woff2');
-    font-weight: 700 900;
+    font-family: 'Space Mono';
+    src: url('fonts/space-mono-700.woff2') format('woff2');
+    font-weight: 600 900;
     font-style: normal;
     font-display: swap;
 }
@@ -94,7 +86,7 @@
     /* Typographie */
     --font: 'Red Hat Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    --brand: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --brand: 'Space Mono', ui-monospace, monospace;
 
     --fs-xs: 0.8125rem;   /* 13 px : méta, légendes */
     --fs-sm: 0.875rem;    /* 14 px : cartes, tableaux */
@@ -294,6 +286,10 @@ h1, h2, h3,
 .icon:hover .icon-img::after, .icon:focus-visible .icon-img::after { transform: rotateX(-32deg); }
 .icon:hover .icon-img:is(.is-file, .is-window)::after, .icon:focus-visible .icon-img:is(.is-file, .is-window)::after { transform: none; }
 .icon:hover .icon-img.is-file, .icon:focus-visible .icon-img.is-file { transform: translateY(-3px) rotate(-4deg); }
+/* Pendant qu'une fenêtre sort du dossier ou y rentre, le rabat reste ouvert */
+.icon.is-opening .icon-img::after { transform: rotateX(-32deg); }
+.icon.is-opening .icon-img:is(.is-file, .is-window)::after { transform: none; }
+.icon.is-opening .icon-img.is-file { transform: translateY(-3px) rotate(-4deg); }
 /* Dans le menu Démarrer, les mêmes dossiers en petit */
 .start-app .icon-img { zoom: .62; margin: 0; }
 @media (max-width: 768px) {
@@ -2900,6 +2896,12 @@ body.is-ready .taskbar {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+
+    /* Le rabat des dossiers accompagne l'ouverture des fenêtres : on le garde animé */
+    .icon-img,
+    .icon-img::after {
+        transition-duration: 0.35s !important;
     }
 }
 

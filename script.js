@@ -115,6 +115,41 @@
         return [{ transform: from, opacity: 0 }, { transform: 'none', opacity: 1 }];
     }
 
+    // Fenêtres : ces animations répondent à un clic du visiteur et restent courtes,
+    // elles sont jouées même quand le système demande de réduire les animations.
+    function animateWin(el, frames, opts) {
+        if (!el.animate) return Promise.resolve();
+        const a = el.animate(frames, Object.assign({ duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }, opts));
+        return a.finished.catch(function () {});
+    }
+
+    // Le dossier du bureau qui correspond à une fenêtre
+    function folderOf(id) {
+        const icon = document.querySelector('.desktop-icons .icon[data-window="' + id + '"]');
+        const img = icon && icon.querySelector('.icon-img');
+        if (!img) return null;
+        const r = img.getBoundingClientRect();
+        return r.width ? { icon: icon, rect: r } : null;
+    }
+
+    // Transformation qui ramène la fenêtre à la taille et à la place du dossier
+    function folderTransform(win, folder) {
+        const w = win.getBoundingClientRect();
+        const o = folder.rect;
+        if (!w.width || !w.height) return null;
+        const s = Math.max(o.width / w.width, o.height / w.height);
+        const x = (o.left + o.width / 2) - (w.left + w.width / 2);
+        const y = (o.top + o.height / 2) - (w.top + w.height / 2);
+        return 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+    }
+
+    // Le rabat du dossier s'ouvre pendant que la fenêtre en sort (ou y rentre)
+    function openFlap(folder, ms) {
+        folder.icon.classList.add('is-opening');
+        clearTimeout(folder.icon._flapTimer);
+        folder.icon._flapTimer = setTimeout(function () { folder.icon.classList.remove('is-opening'); }, ms);
+    }
+
     function sheetFrames() {
         return [{ transform: 'translateY(100%)', opacity: 1 }, { transform: 'none', opacity: 1 }];
     }
@@ -176,11 +211,21 @@
         }
         focusWindow(win);
 
-        if (isMobile()) {
-            animate(win, sheetFrames(), { duration: 320 });
+        const folder = wasMinimized ? null : folderOf(id);
+        const fromFolder = folder && folderTransform(win, folder);
+        if (fromFolder) {
+            // La fenêtre sort de son dossier
+            openFlap(folder, 520);
+            animateWin(win, [
+                { transform: fromFolder, opacity: 0, offset: 0 },
+                { opacity: 1, offset: 0.22 },
+                { transform: 'none', opacity: 1, offset: 1 }
+            ], { duration: 460, easing: 'cubic-bezier(.16,1,.3,1)' });
+        } else if (isMobile()) {
+            animateWin(win, sheetFrames(), { duration: 320 });
         } else {
             const origin = wasMinimized ? taskButtonsFor(id)[0] : originEl;
-            animate(win, zoomFrames(offsetFrom(win, origin), 0.15), { duration: 320 });
+            animateWin(win, zoomFrames(offsetFrom(win, origin), 0.15), { duration: 320 });
         }
 
         const closeBtn = win.querySelector('.close-btn');
@@ -188,9 +233,9 @@
         else if (closeBtn) win.focus({ preventScroll: true });
     }
 
-    function hideWindow(win, frames, after) {
+    function hideWindow(win, frames, after, opts) {
         win.classList.add('is-leaving');
-        animate(win, frames, { duration: 200, easing: 'cubic-bezier(.4,0,1,1)' }).then(function () {
+        animateWin(win, frames, Object.assign({ duration: 200, easing: 'cubic-bezier(.4,0,1,1)' }, opts)).then(function () {
             win.classList.remove('is-leaving');
             after();
             syncTaskbar();
@@ -205,9 +250,24 @@
     function closeWindow(id) {
         const win = document.getElementById(id);
         if (!win || !isOpen(win)) return;
-        const frames = isMobile()
-            ? [{ transform: 'none' }, { transform: 'translateY(100%)' }]
-            : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.96)', opacity: 0 }];
+        // La fenêtre rentre dans son dossier
+        const folder = folderOf(id);
+        const toFolder = folder && folderTransform(win, folder);
+        let frames;
+        let opts;
+        if (toFolder) {
+            openFlap(folder, 420);
+            frames = [
+                { transform: 'none', opacity: 1, offset: 0 },
+                { opacity: 1, offset: 0.7 },
+                { transform: toFolder, opacity: 0, offset: 1 }
+            ];
+            opts = { duration: 340, easing: 'cubic-bezier(.5,0,.75,0)' };
+        } else {
+            frames = isMobile()
+                ? [{ transform: 'none' }, { transform: 'translateY(100%)' }]
+                : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.96)', opacity: 0 }];
+        }
         win.classList.remove('is-open');
         hideWindow(win, frames, function () {
             if (!isOpen(win)) {
@@ -215,7 +275,7 @@
                 win.classList.remove('is-max', 'is-minimized');
                 updateMaxButton(win);
             }
-        });
+        }, opts);
     }
 
     function minimizeWindow(id) {
@@ -251,7 +311,7 @@
         // Transition fluide entre les deux tailles (technique FLIP)
         const after = win.getBoundingClientRect();
         if (after.width && after.height) {
-            animate(win, [{
+            animateWin(win, [{
                 transformOrigin: 'top left',
                 transform: 'translate(' + (before.left - after.left) + 'px,' + (before.top - after.top) + 'px) scale(' +
                     (before.width / after.width) + ',' + (before.height / after.height) + ')'
