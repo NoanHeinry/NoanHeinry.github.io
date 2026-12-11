@@ -41,9 +41,7 @@
             display: grid;
             place-items: center;
             padding: 24px 16px;
-            background:
-                radial-gradient(120% 80% at 85% 110%, rgba(42, 23, 69, 0.9) 0%, transparent 60%),
-                linear-gradient(160deg, #08050e 0%, #1a1028 55%, #2a1745 100%);
+            background: #0e0a16;
             color: var(--text);
             font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.55;
@@ -55,12 +53,7 @@
             position: fixed;
             inset: 0;
             pointer-events: none;
-            background-image:
-                linear-gradient(rgba(185, 154, 248, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(185, 154, 248, 0.06) 1px, transparent 1px);
-            background-size: 56px 56px;
-            -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+            background: radial-gradient(circle, rgba(185, 154, 248, 0.13) 1px, transparent 1.6px) 0 0 / 28px 28px;
         }
 
         .window {
@@ -69,8 +62,7 @@
             border-radius: 14px;
             overflow: hidden;
             background: var(--surface);
-            border: 1px solid var(--accent-line);
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(185, 154, 248, 0.14);
+            border: 1px solid var(--accent);
         }
 
         .title-bar {
@@ -79,7 +71,7 @@
             align-items: center;
             min-height: 42px;
             padding: 7px 10px 7px 16px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            background: var(--accent);
             font-family: var(--mono);
             font-size: 0.8125rem;
             font-weight: 500;

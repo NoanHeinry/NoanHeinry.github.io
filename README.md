@@ -11,7 +11,7 @@ Portfolio en ligne au style « système d'exploitation » : **https://noanheinry
 | `index.html` | Version française du portfolio |
 | `index_en.html` | Version anglaise |
 | `style.css` | Styles communs aux deux versions du portfolio |
-| `script.js` | Fenêtres, horloge, recherche (`Ctrl + K`), liens internes, compétences cliquables, dépôts GitHub du widget, changement de langue |
+| `script.js` | Écran verrouillé d'accueil, fenêtres, horloge, recherche (`Ctrl + K`), liens internes, compétences cliquables, dépôts GitHub du widget, changement de langue |
 | `life.js` | Jeu de la vie jouable (fenêtre « game_of_life.exe ») |
 | `terminal.js` | Fenêtre Terminal et ses commandes (`help`, `whoami`, `neofetch`, `cv`…) |
 | `404.html` | Page d'erreur au style NoanOS, servie par GitHub Pages pour toute adresse inconnue |
@@ -29,7 +29,8 @@ Portfolio en ligne au style « système d'exploitation » : **https://noanheinry
 - Compétences : un clic sur une technologie affiche les projets où elle a servi.
 - BUT Info : chaque apprentissage critique renvoie vers ses preuves (projets, stage, documents).
 - Le widget de l'accueil affiche les derniers dépôts GitHub via l'API publique (mis en cache 30 minutes dans la session).
-- La séquence de démarrage n'apparaît qu'une fois par session (désactivée si l'utilisateur préfère réduire les animations).
+- Écran verrouillé d'accueil : on arrive face à l'appareil vu de l'extérieur (un écran, ou un téléphone en portrait) ; un clic ou une touche fait entrer dans l'écran, puis il se déverrouille sur le bureau. Il n'apparaît qu'une fois par session et jamais sur un lien direct vers une fenêtre (simple fondu si l'utilisateur préfère réduire les animations).
+- Style plat : surfaces pleines et bordures de 1 px, sans ombre, halo, flou ni reflet.
 - Lien direct vers une fenêtre : ajouter son identifiant après `#`, par exemple `index.html#projects`
   (`summary`, `about`, `projects`, `life`, `stage`, `skills`, `but-info`, `contact`, `terminal`).
 

@@ -7,14 +7,12 @@
     const TXT = {
         fr: {
             noResult: 'Aucun résultat',
-            boot: ['Démarrage de NoanOS v3.0', 'Chargement du profil… ok', 'Montage des projets… ok', 'Connexion au réseau… ok', 'Bienvenue.'],
             restore: 'Restaurer', maximize: 'Agrandir',
             usedIn: 'utilisé dans :', stage: 'Stage chez R2', inStage: ' (stage)',
             coursework: 'Cours et TP du BUT', portfolio: 'Ce portfolio'
         },
         en: {
             noResult: 'No result',
-            boot: ['Booting NoanOS v3.0', 'Loading profile… ok', 'Mounting projects… ok', 'Connecting to network… ok', 'Welcome.'],
             restore: 'Restore', maximize: 'Maximize',
             usedIn: 'used in:', stage: 'R2 internship', inStage: ' (internship)',
             coursework: 'Degree coursework and labs', portfolio: 'This portfolio'
@@ -517,23 +515,6 @@
         });
     });
 
-    /* ---------- FOND : HALO QUI SUIT LA SOURIS ---------- */
-
-    const desktop = document.querySelector('.desktop');
-    if (desktop && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-        let raf = 0, px = 50, py = 50;
-        window.addEventListener('pointermove', function (e) {
-            px = (e.clientX / window.innerWidth) * 100;
-            py = (e.clientY / window.innerHeight) * 100;
-            if (raf) return;
-            raf = requestAnimationFrame(function () {
-                raf = 0;
-                desktop.style.setProperty('--mx', px.toFixed(1) + '%');
-                desktop.style.setProperty('--my', py.toFixed(1) + '%');
-            });
-        }, { passive: true });
-    }
-
     /* ---------- TERMINAL DU WIDGET ---------- */
 
     function typeWidgetLines() {
@@ -613,53 +594,201 @@
         });
     }
 
-    /* ---------- DÉMARRAGE ---------- */
+    /* ---------- ÉCRAN VERROUILLÉ : VUE EXTÉRIEURE, ZOOM, DÉVERROUILLAGE ---------- */
 
-    const boot = document.getElementById('boot');
+    const lock = document.getElementById('lock');
 
     function finishBoot() {
-        document.body.classList.remove('is-booting');
         document.body.classList.add('is-ready');
         typeWidgetLines();
-        if (boot && !boot.hidden) {
-            animate(boot, [{ opacity: 1 }, { opacity: 0 }], { duration: 350 }).then(function () { boot.hidden = true; });
-        }
         openWindowFromHash();
     }
 
-    function runBoot() {
-        if (!boot || reduceMotion || storage.get('noanos-booted')) {
-            if (boot) boot.hidden = true;
+    function hashTargetsWindow() {
+        const id = decodeURIComponent(initialHash.slice(1));
+        const el = id && document.getElementById(id);
+        return !!(el && el.classList.contains('window'));
+    }
+
+    function runLock() {
+        // Une fois par session ; jamais sur un lien direct vers une fenêtre
+        if (!lock || storage.get('noanos-unlocked') || hashTargetsWindow()) {
+            if (lock) lock.remove();
             finishBoot();
             return;
         }
-        storage.set('noanos-booted', '1');
-        document.body.classList.add('is-booting');
-        boot.hidden = false;
-        const log = document.getElementById('boot-log');
-        let i = 0, done = false, timer = 0;
-        function skip() {
-            if (done) return;
-            done = true;
-            clearTimeout(timer);
-            window.removeEventListener('keydown', skip);
-            boot.removeEventListener('pointerdown', skip);
-            finishBoot();
+
+        const world = lock.querySelector('.lock-world');
+        const screen = lock.querySelector('.device-screen');
+        const glass = lock.querySelector('.dev-glass');
+        const enterBtn = lock.querySelector('.lock-enter');
+        const realScreen = lock.querySelector(':scope > .lockscreen');
+        const behind = Array.prototype.filter.call(document.body.children, function (el) {
+            return el !== lock && el.tagName !== 'SCRIPT';
+        });
+        let cam = null, entering = false, layers = [];
+
+        // Copie de l'écran verrouillé affichée sur l'appareil
+        const mini = realScreen.cloneNode(true);
+        mini.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+        screen.appendChild(mini);
+
+        // Heure et date, sur la copie comme sur la version plein écran
+        const timeFmt = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' });
+        const dateFmt = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
+        function tick() {
+            const now = new Date();
+            const d = dateFmt.format(now);
+            lock.querySelectorAll('[data-ls-time]').forEach(function (el) { el.textContent = timeFmt.format(now); });
+            lock.querySelectorAll('[data-ls-date]').forEach(function (el) { el.textContent = d.charAt(0).toUpperCase() + d.slice(1); });
         }
-        function next() {
-            if (done) return;
-            if (i < TXT.boot.length) {
-                const line = document.createElement('p');
-                line.textContent = '> ' + TXT.boot[i++];
-                log.appendChild(line);
-                timer = setTimeout(next, 260);
-            } else {
-                timer = setTimeout(skip, 300);
+        tick();
+        const tickTimer = setInterval(tick, 1000);
+
+        function camString(c) {
+            return 'translate3d(' + c.x.toFixed(1) + 'px, ' + c.y.toFixed(1) + 'px, ' + c.z.toFixed(1) + 'px) ' +
+                'rotateX(' + c.ax.toFixed(2) + 'deg) rotateY(' + c.ay.toFixed(2) + 'deg)';
+        }
+
+        // L'écran mesure W × H, la taille de la fenêtre ; tout le reste en découle.
+        function layout() {
+            const W = window.innerWidth, H = window.innerHeight;
+            const phone = W / H < 0.9;
+            const u = phone ? H : W;                       // unité de la scène
+            const b = phone ? W * 0.045 : W * 0.012;       // bordure noire
+            const D = phone ? W * 0.07 : W * 0.03;         // épaisseur
+            const r = phone ? W * 0.16 : W * 0.012;
+            const standH = phone ? 0 : H * 0.34;           // du bas de l'écran au socle
+            const floor = H + b + standH;
+            const bw = W * 0.3, bd = W * 0.24, bt = W * 0.008;
+            const bzBack = -D - bd * 0.62;
+            const armTop = H * 0.42;
+            const armDy = floor - bt - armTop, armDz = (bzBack + bd * 0.18) + D;
+            const pw = u * 2.6, pd = u * 1.5;
+            const pzFront = phone ? H * 0.12 : W * 0.13;
+            const px = W / 2 - pw * 0.3;
+            const v = {
+                '--W': W + 'px', '--H': H + 'px', '--b': b + 'px', '--D': D + 'px',
+                '--r': r + 'px', '--sr': (phone ? r - b : 3) + 'px',
+                '--floor': floor + 'px', '--px': px + 'px', '--pw': pw + 'px', '--pd': pd + 'px',
+                '--ph': (u * 2) + 'px', '--pz-front': pzFront + 'px', '--pz-back': (pzFront - pd) + 'px',
+                '--bw': bw + 'px', '--bd': bd + 'px', '--bt': bt + 'px', '--bz-back': bzBack + 'px',
+                '--aw': (W * 0.2) + 'px', '--arm-top': armTop + 'px',
+                '--arm-l': Math.hypot(armDy, armDz) + 'px', '--arm-a': (Math.atan2(armDz, armDy) * 180 / Math.PI) + 'deg',
+                // ombre du pied et reflet de l'écran sur le socle (coordonnées dans la face du dessus)
+                '--sh-x': (W / 2 - px) + 'px',
+                '--sh-y': (phone ? pd - pzFront - D / 2 : (bzBack + bd / 2) - (pzFront - pd)) + 'px',
+                '--glow-y': (pd - pzFront + W * 0.12) + 'px',
+                '--rib': Math.max(10, u * 0.012) + 'px',
+                '--persp': (u * 2.2) + 'px'
+            };
+            Object.keys(v).forEach(function (k) { lock.style.setProperty(k, v[k]); });
+            lock.classList.toggle('is-phone', phone);
+
+            // Épaisseur : couches d'aluminium empilées derrière la vitre
+            const n = phone ? 18 : 16;
+            layers.forEach(function (l) { l.remove(); });
+            layers = [];
+            for (let i = n; i >= 1; i--) {
+                const l = document.createElement('div');
+                l.className = 'dev-layer' + (i === n ? ' is-back' : '');
+                l.style.transform = 'translateZ(' + (-D * i / n).toFixed(2) + 'px)';
+                world.insertBefore(l, glass);
+                layers.push(l);
             }
+
+            // Caméra : vue plongeante de trois quarts, l'appareil à environ la moitié de la largeur
+            const p = u * 2.2;
+            const z = phone ? -p * 1.25 : -p * 1.05;
+            const k = p / (p - z);
+            cam = {
+                x: (phone ? 0 : W * 0.04) / k,
+                y: (phone ? -H * 0.06 : -H * 0.02) / k,
+                z: z, ax: -18, ay: phone ? 24 : 30
+            };
+            cam.base = { ax: cam.ax, ay: cam.ay };
+            world.style.transform = camString(cam);
         }
-        window.addEventListener('keydown', skip);
-        boot.addEventListener('pointerdown', skip);
-        next();
+
+        // La caméra suit un peu la souris
+        let raf = 0;
+        function onMove(e) {
+            if (entering || raf) return;
+            const mx = e.clientX / window.innerWidth - 0.5;
+            const my = e.clientY / window.innerHeight - 0.5;
+            raf = requestAnimationFrame(function () {
+                raf = 0;
+                cam.ay = cam.base.ay - mx * 10;
+                cam.ax = cam.base.ax + my * 5;
+                world.style.transform = camString(cam);
+            });
+        }
+        if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+            window.addEventListener('pointermove', onMove, { passive: true });
+        }
+
+        function onResize() { if (!entering) layout(); }
+        window.addEventListener('resize', onResize);
+
+        function enter() {
+            if (entering) return;
+            entering = true;
+            storage.set('noanos-unlocked', '1');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('resize', onResize);
+            lock.removeEventListener('click', onClick);
+            document.removeEventListener('keydown', onKey, true);
+            lock.querySelector('.lock-room').getAnimations().forEach(function (a) { a.finish(); });
+            lock.classList.add('is-zooming');
+
+            const zoom = { duration: 1500, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' };
+            const radius = getComputedStyle(screen).borderTopLeftRadius;
+            Promise.all([
+                animate(world, [
+                    { transform: camString(cam) },
+                    { transform: camString({ x: 0, y: 0, z: 0, ax: 0, ay: 0 }) }
+                ], zoom),
+                animate(screen, [{ borderRadius: radius }, { borderRadius: '0px' }], zoom)
+            ]).then(unlock);
+        }
+
+        function unlock() {
+            lock.classList.add('is-inside');
+            const label = realScreen.querySelector('[data-ls-label]');
+            const icon = realScreen.querySelector('[data-ls-icon]');
+            if (label) label.textContent = lock.dataset.welcome;
+            if (icon) icon.className = 'fa-solid fa-lock-open';
+            setTimeout(function () {
+                behind.forEach(function (el) { el.inert = false; });
+                finishBoot();
+                animate(realScreen, [{ transform: 'none' }, { transform: 'translateY(-100%)' }],
+                    { duration: 700, easing: 'cubic-bezier(.7, 0, .25, 1)', fill: 'forwards' })
+                    .then(function () {
+                        clearInterval(tickTimer);
+                        lock.remove();
+                    });
+            }, reduceMotion ? 0 : 420);
+        }
+
+        function onClick(e) {
+            if (e.target.closest('a')) return;   // lien de langue
+            enter();
+        }
+        function onKey(e) {
+            if (e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey || ['Shift', 'Control', 'Alt', 'Meta'].indexOf(e.key) > -1) return;
+            if (document.activeElement && document.activeElement.classList.contains('lock-lang') && e.key === 'Enter') return;
+            e.preventDefault();
+            e.stopPropagation();
+            enter();
+        }
+
+        layout();
+        behind.forEach(function (el) { el.inert = true; });
+        lock.hidden = false;
+        lock.addEventListener('click', onClick);
+        document.addEventListener('keydown', onKey, true);
+        enterBtn.focus({ preventScroll: true, focusVisible: false });
+        animate(lock.querySelector('.lock-room'), [{ opacity: 0 }, { opacity: 1 }], { duration: 900 });
     }
 
     /* ---------- RECHERCHE (CTRL + K) ---------- */
@@ -874,5 +1003,5 @@
     }
     window.addEventListener('hashchange', openWindowFromHash);
 
-    runBoot();
+    runLock();
 })();

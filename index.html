@@ -39,20 +39,55 @@
 
 <body>
 
-    <div class="boot" id="boot" hidden>
-        <div class="boot-inner">
-            <div class="boot-logo">NOAN<span>OS</span></div>
-            <div class="boot-log" id="boot-log" aria-live="polite"></div>
-            <div class="boot-bar"><span></span></div>
+    <div class="lock" id="lock" hidden role="dialog" aria-modal="true"
+        aria-label="Écran verrouillé de NoanOS"
+        data-label="Déverrouiller" data-welcome="Bienvenue">
+        <div class="lock-room" aria-hidden="true">
+            <div class="lock-world">
+                <div class="ped-top"></div>
+                <div class="ped-light"></div>
+                <div class="ped-left"></div>
+                <div class="ped-right"></div>
+                <div class="ped-front"></div>
+                <div class="stand-base"></div>
+                <div class="stand-edge"></div>
+                <div class="stand-arm"></div>
+                <div class="dev-glass"></div>
+                <div class="device-screen"></div>
+            </div>
+        </div>
+
+        <div class="lock-bar">
+            <span>noanheinry.github.io</span>
+            <a class="lock-lang" href="index_en.html" hreflang="en"
+                lang="en">English</a>
+        </div>
+
+        <button type="button" class="lock-enter">Entrer sur le site <kbd>Entrée</kbd></button>
+
+        <div class="lockscreen" aria-hidden="true">
+            <div class="ls-top">
+                <span class="ls-brand">NOAN<b>OS</b></span>
+                <span class="ls-status"><i class="fa-solid fa-wifi"></i><i
+                        class="fa-solid fa-battery-three-quarters"></i></span>
+            </div>
+            <div class="ls-clock">
+                <div class="ls-date" data-ls-date>&nbsp;</div>
+                <div class="ls-time" data-ls-time>00:00</div>
+            </div>
+            <div class="ls-user">
+                <img src="images/avatar.jpg" alt="" width="76" height="76">
+                <p class="ls-name">Noan Heinry</p>
+                <span class="ls-role">BUT Informatique · en recherche de stage dès mars 2027</span>
+                <span class="ls-unlock"><i class="fa-solid fa-lock" data-ls-icon></i> <span
+                        data-ls-label>Déverrouiller</span></span>
+            </div>
         </div>
     </div>
 
     <div class="desktop">
         <div class="bg-layer" aria-hidden="true">
             <div class="bg-grid"></div>
-            <div class="bg-orb bg-orb-1"></div>
-            <div class="bg-orb bg-orb-2"></div>
-            <div class="bg-spot"></div>
         </div>
 
         <div class="desktop-icons">
