@@ -389,11 +389,17 @@
         const id = windowIdFrom(icon);
         icon.dataset.window = id;
         icon.removeAttribute('onclick');
-        icon.addEventListener('click', function () { openWindow(id, icon); });
+        // Un second clic sur le même dossier fait rentrer la fenêtre dedans
+        function toggle() {
+            const win = document.getElementById(id);
+            if (win && isVisible(win)) closeWindow(id);
+            else openWindow(id, icon);
+        }
+        icon.addEventListener('click', toggle);
         icon.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                openWindow(id, icon);
+                toggle();
             }
         });
     });

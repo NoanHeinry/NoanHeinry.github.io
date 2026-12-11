@@ -2299,6 +2299,29 @@ details.but-section > :not(summary) {
     opacity: 0;
 }
 
+/* Bouton de verrouillage : un petit cadenas, son infobulle s'aligne à droite de l'écran */
+.task-btn.lock-btn {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+}
+
+.lock-ico {
+    width: 16px;
+    height: 16px;
+}
+
+.lock-btn[data-tip]::before {
+    left: auto;
+    right: 0;
+    transform: translate(0, 4px);
+}
+
+.lock-btn[data-tip]:hover::before,
+.lock-btn[data-tip]:focus-visible::before {
+    transform: none;
+}
+
 /* Sur écran tactile, pas d'infobulle (le survol n'existe pas) */
 @media (hover: none) {
     [data-tip]::before {
