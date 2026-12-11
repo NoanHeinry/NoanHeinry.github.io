@@ -316,11 +316,10 @@ h1, h2, h3,
 
 .hero-logo {
     margin-bottom: 28px;
-    margin-right: -0.38em;
     font-family: 'Inter', sans-serif;
     font-size: clamp(2.4rem, 5vw, 3.6rem);
     font-weight: 300;
-    letter-spacing: 0.38em;
+    letter-spacing: 0.1em;
     line-height: 1;
     color: var(--text);
     user-select: none;
@@ -329,8 +328,9 @@ h1, h2, h3,
 /* « OS » dans un bloc violet, comme une étiquette */
 .hero-logo .highlight {
     display: inline-block;
-    margin-left: 0;
+    margin-left: 0.12em;
     padding: 0.16em 0 0.16em 0.38em;
+    letter-spacing: 0.38em;
     background: var(--accent);
     color: var(--accent-ink);
     font-weight: 600;
