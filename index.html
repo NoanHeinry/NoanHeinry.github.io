@@ -31,7 +31,7 @@
     <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
-    <link rel="stylesheet" href="style.css?v=20261211d" />
+    <link rel="stylesheet" href="style.css?v=20261211e" />
 </head>
 
 <body>
@@ -125,7 +125,6 @@
             <div class="hero-logo">
                 NOAN<span class="highlight">OS</span>
             </div>
-            <div class="hero-subtitle">System ready. Waiting for input...</div>
 
             <div class="search-bar">
                 <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
@@ -137,30 +136,9 @@
             </div>
             <button type="button" class="quick-btn" data-open="summary"><i class="fa-solid fa-bolt"></i> Recruteur
                 pressé ? Le résumé en 30 s</button>
-            <div class="language-switch">
-                <span class="flag" aria-hidden="true">🇫🇷</span>
-                <label class="switch">
-                    <input type="checkbox" id="lang-toggle" data-href="index_en.html" aria-label="Switch to English">
-                    <span class="slider round"></span>
-                </label>
-                <span class="flag" aria-hidden="true">🇬🇧</span>
-            </div>
         </div>
 
         <div class="system-widget">
-            <div class="widget-header">NOAN_OS v3.0 <span class="status-dot"></span></div>
-
-            <div class="widget-time" id="widget-time">00:00</div>
-            <div class="widget-date" id="widget-date">Chargement...</div>
-
-            <div class="widget-separator"></div>
-
-            <div class="typewriter-container">
-                <p>> Initializing portfolio...</p>
-                <p>> User: <span class="t-accent">Recruiter</span> detected.</p>
-                <p>> Status: <span class="t-ok">Ready to work</span>.</p>
-            </div>
-
             <div class="gh-feed" id="gh-feed" data-user="NoanHeinry">
                 <div class="gh-head"><i class="fa-brands fa-github"></i> Derniers dépôts GitHub</div>
                 <ul class="gh-list" id="gh-list">
@@ -263,13 +241,6 @@
                         </a>
                     </div>
                 </div>
-
-                <p>Actuellement en 3e année de BUT Informatique à l'IUT de Laval, je suis à la recherche d'un
-                    <strong>stage de
-                        12 à 16 semaines</strong> en développement informatique à partir du <strong>22 mars
-                        2027</strong>,
-                    à Rennes, à Laval ou dans les alentours.
-                </p>
                 <div class="stage-chips about-chips">
                     <span class="stage-chip"><i class="fa-solid fa-location-dot"></i> Rennes, Laval et alentours</span>
                     <span class="stage-chip"><i class="fa-solid fa-calendar"></i> Dès le 22 mars 2027</span>
@@ -305,8 +276,7 @@
                 <ul>
                     <li><i class="fa-solid fa-comment"></i> <span><strong>Français</strong> : langue maternelle</span>
                     </li>
-                    <li><i class="fa-solid fa-comments"></i> <span><strong>Anglais</strong> : lecture de documentation
-                            technique, rédaction de rapports et d'e-mails et objectif TOEIC en 2027</span></li>
+                    <li><i class="fa-solid fa-comments"></i> <span><strong>Anglais</strong> : documentation technique, rapports et e-mails · TOEIC prévu en 2027</span></li>
                 </ul>
 
                 <h3>Qualités & Atouts</h3>
@@ -345,12 +315,16 @@
                         <div class="project-info">
                             <p class="project-meta"><span class="project-badge">Nouveau</span> Projet personnel, 2026</p>
                             <h3>Parquet</h3>
-                            <p class="project-desc">Tableau de bord NBA en direct doublé d'une encyclopédie, en français
+                            <p class="project-desc">Tableau de bord NBA en direct, en français : scores, statistiques et fiches de plus de 5&nbsp;000 joueurs.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Voir les détails</span><span class="more-hide">Masquer les détails</span></summary>
+                                <p class="project-desc">Tableau de bord NBA en direct doublé d'une encyclopédie, en français
                                 : scores en temps réel, box scores, carte des tirs, fiches des 30 franchises et de plus
                                 de 5&nbsp;000 joueurs, comparateur, tableau des playoffs et jeu « Qui est-ce ? ».
                                 Serveur Python avec cache SQLite, graphiques SVG faits main, application installable
                                 (PWA) et utilisable sur Android. Une pipeline GitHub Actions lance les tests unitaires et
                                 les tests d'interface avant chaque déploiement automatique.</p>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies">
                                     <li>Python</li>
@@ -390,10 +364,14 @@
                         <div class="project-info">
                             <p class="project-meta">Projet universitaire en équipe de 3, BUT 3, 2026</p>
                             <h3>Code Quality &amp; Testing</h3>
-                            <p class="project-desc">Mise en place d'outils de qualité de code sur une petite application
+                            <p class="project-desc">Outils de qualité sur une application React et Express : lint, tests, hooks Git et audits automatiques.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Voir les détails</span><span class="more-hide">Masquer les détails</span></summary>
+                                <p class="project-desc">Mise en place d'outils de qualité de code sur une petite application
                                 e-commerce (React et API Express avec SQLite) : Prettier et ESLint, tests Jest avec
                                 seuils de couverture, hooks Git avec Husky et lint-staged, audits Lighthouse CI.
                                 Branche principale protégée, pull requests et Conventional Commits.</p>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies">
                                     <li>TypeScript</li>
@@ -414,7 +392,10 @@
                         <div class="project-info">
                             <p class="project-meta">TD et TP, BUT 3, 2026</p>
                             <h3>Travaux pratiques de 3e année</h3>
-                            <ul class="project-tp-list">
+                            <p class="project-desc">Sept modules de 3e année : bases de données, machine learning, IA générative, tests, algorithmique, cybersécurité et GitLab.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Voir les détails</span><span class="more-hide">Masquer les détails</span></summary>
+                                <ul class="project-tp-list">
                                 <li><i class="fa-solid fa-database"></i><span><strong>Bases de données (R5.10)</strong> :
                                         transactions SQLite, Redis pour les sessions, le cache, la limitation de débit
                                         et le temps réel, moteur de recherche avec Elasticsearch, le tout sous
@@ -440,6 +421,7 @@
                                         pipeline GitLab CI pour une application en Docker Compose
                                         et présentation en équipe d'un cours sur GitLab.</span></li>
                             </ul>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies">
                                     <li>Python</li>
@@ -486,13 +468,17 @@
                         <div class="project-info">
                             <p class="project-meta">Projet universitaire en équipe de 4, 2025</p>
                             <h3>EcoGest UM</h3>
-                            <p class="project-desc">Plateforme web de l'université pour donner une seconde vie aux
+                            <p class="project-desc">Plateforme de l'université pour donner une seconde vie aux objets. J'ai conçu la plus grande part de la base de données.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Voir les détails</span><span class="more-hide">Masquer les détails</span></summary>
+                                <p class="project-desc">Plateforme web de l'université pour donner une seconde vie aux
                                 objets : étudiants, enseignants et chefs de département les échangent, les réservent et
                                 gèrent un inventaire commun. Connexion sécurisée et tableau de bord propre à chaque
                                 rôle.</p>
-                            <p class="project-role"><strong>Mon rôle :</strong> la conception de la base de données,
+                                <p class="project-role"><strong>Mon rôle :</strong> la conception de la base de données,
                                 dont j'ai réalisé la plus grande part (34&nbsp;%), ainsi que l'analyse des besoins et le
                                 développement PHP.</p>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies">
                                     <li>PHP</li>
@@ -568,10 +554,7 @@
                     </div>
                 </div>
 
-                <p>R2 est une agence créative et digitale (Paris & Rennes, ~30 collaborateurs) spécialisée en stratégie
-                    de marque, production vidéo et numérique. Intégré au pôle développement aux côtés de mon maître de
-                    stage, j'ai assuré la maintenance évolutive, l'optimisation et le développement de nouvelles
-                    fonctionnalités sur trois plateformes web, en autonomie et au rythme des tickets clients.</p>
+                <p class="stage-intro">Dans une agence créative de Rennes, j'ai fait évoluer trois sites web en production, en autonomie et au rythme des tickets clients.</p>
 
                 <h3><i class="fa-solid fa-list-check"></i> Missions</h3>
                 <div class="project-grid stage-missions">
@@ -646,8 +629,11 @@
                     </div>
                 </div>
 
-                <h3><i class="fa-solid fa-graduation-cap"></i> Compétences du BUT mobilisées</h3>
-                <ul class="stage-comps">
+                <details class="more more-section">
+
+                    <summary><h3><i class="fa-solid fa-graduation-cap"></i> Compétences du BUT mobilisées</h3></summary>
+
+                    <ul class="stage-comps">
                     <li><span class="stage-comp-tag">C1</span>
                         <div><strong>Réaliser</strong><span>Intégration front-end responsive (SCSS, React), blocs
                                 Gutenberg, modale vidéo.</span></div>
@@ -674,11 +660,18 @@
                     </li>
                 </ul>
 
-                <h3><i class="fa-solid fa-seedling"></i> Ce que le stage m'a apporté</h3>
-                <p>Je suis passé d'une approche scolaire, avec un code conçu de manière isolée, à une méthodologie
+                </details>
+
+                <details class="more more-section">
+
+                    <summary><h3><i class="fa-solid fa-seedling"></i> Ce que le stage m'a apporté</h3></summary>
+
+                    <p>Je suis passé d'une approche scolaire, avec un code conçu de manière isolée, à une méthodologie
                     professionnelle : versioning rigoureux, environnements distincts, déploiement automatisé, suivi des
                     tickets et priorisation. J'ai approfondi le cœur de WordPress (API REST, WP-Cron, WP-CLI) et
                     découvert l'architecture Headless avec React.</p>
+
+                </details>
             </div>
         </div>
 
@@ -899,19 +892,19 @@
             <div class="window-content but-container">
                 <h2 class="doc-title"><i class="fa-solid fa-graduation-cap"></i> BUT Informatique : suivi des
                     compétences</h2>
-                <p class="but-intro">Auto-évaluation de début de 3e année (octobre 2026), après mon stage chez R2.
-                    Chaque apprentissage critique est relié à ce qui le prouve : cliquez sur une preuve pour l’ouvrir.
-                </p>
+                <p class="but-intro">Mon auto-évaluation d'octobre 2026, après le stage. Ouvre une compétence pour voir le détail et les preuves.</p>
                 <p class="but-legend" aria-label="Niveaux"><span class="lvl lvl-ok">Acquis</span> je le fais seul et je
                     peux le montrer<span class="but-legend-sep"></span><span class="lvl lvl-wip">En cours</span> déjà
                     pratiqué, à consolider</p>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Compétence 1 : Réaliser</h3>
                         <span class="but-score">3 acquis · 1 en cours</span>
                     </div>
-                    <span class="but-subtitle">Partir des exigences et aller jusqu’à une application complète</span>
+                        <span class="but-subtitle">Partir des exigences et aller jusqu’à une application complète</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr>
@@ -992,15 +985,17 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Compétence 2 : Optimiser</h3>
                         <span class="but-score">4 en cours</span>
                     </div>
-                    <span class="but-subtitle">Sélectionner les algorithmes adéquats pour répondre à un problème
+                        <span class="but-subtitle">Sélectionner les algorithmes adéquats pour répondre à un problème
                         donné</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr>
@@ -1076,14 +1071,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Compétence 3 : Administrer</h3>
                         <span class="but-score">2 acquis · 1 en cours</span>
                     </div>
-                    <span class="but-subtitle">Déployer des services dans une architecture réseau</span>
+                        <span class="but-subtitle">Déployer des services dans une architecture réseau</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr>
@@ -1147,15 +1144,17 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Compétence 4 : Gérer des données</h3>
                         <span class="but-score">4 acquis</span>
                     </div>
-                    <span class="but-subtitle">Optimiser une base de données, interagir avec une application et la
+                        <span class="but-subtitle">Optimiser une base de données, interagir avec une application et la
                         sécuriser</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr>
@@ -1229,15 +1228,17 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Compétence 5 : Conduire</h3>
                         <span class="but-score">3 acquis · 1 en cours</span>
                     </div>
-                    <span class="but-subtitle">Gérer un projet selon les besoins métier des clients et des
+                        <span class="but-subtitle">Gérer un projet selon les besoins métier des clients et des
                         utilisateurs</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr>
@@ -1315,14 +1316,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Compétence 6 : Collaborer</h3>
                         <span class="but-score">4 acquis</span>
                     </div>
-                    <span class="but-subtitle">Travailler dans une équipe informatique</span>
+                        <span class="but-subtitle">Travailler dans une équipe informatique</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr>
@@ -1391,7 +1394,7 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
             </div>
         </div>
 
@@ -1521,9 +1524,9 @@
         <button type="button" class="task-btn lock-btn" data-lock aria-label="Verrouiller" title="Verrouiller"><i class="fa-solid fa-lock"></i></button>
     </div>
 
-    <script src="script.js?v=20261211d"></script>
-    <script src="life.js?v=20261211d"></script>
-    <script src="terminal.js?v=20261211d"></script>
+    <script src="script.js?v=20261211e"></script>
+    <script src="life.js?v=20261211e"></script>
+    <script src="terminal.js?v=20261211e"></script>
 </body>
 
 </html>

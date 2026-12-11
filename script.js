@@ -29,6 +29,15 @@
     };
 
     const initialHash = location.hash;
+
+    // Le bureau ne défile jamais : le navigateur peut tenter de « sauter » vers l'ancre de l'adresse
+    // (#projects…) ou vers un élément ciblé, ce qui décalerait tout l'écran sur mobile.
+    const desktopEl = document.querySelector('.desktop');
+    if (desktopEl) {
+        desktopEl.addEventListener('scroll', function () {
+            if (desktopEl.scrollTop || desktopEl.scrollLeft) desktopEl.scrollTo(0, 0);
+        });
+    }
     const windows = Array.prototype.slice.call(document.querySelectorAll('.window'));
     const taskbar = document.querySelector('.taskbar');
     let zTop = 20;
@@ -331,8 +340,16 @@
 
     /* ---------- LIENS INTERNES : ouvrir une fenêtre et y montrer un élément ---------- */
 
+    // Ouvre les sections repliées (<details>) qui contiennent l'élément visé
+    function unfold(el) {
+        for (let node = el; node; node = node.parentElement) {
+            if (node.tagName === 'DETAILS') node.open = true;
+        }
+    }
+
     function revealIn(target) {
         if (!target) return;
+        unfold(target);
         const content = target.closest('.window-content');
         setTimeout(function () {
             if (content) {
@@ -480,8 +497,6 @@
     /* ---------- HORLOGE ---------- */
 
     const taskClock = document.getElementById('clock');
-    const widgetTime = document.getElementById('widget-time');
-    const widgetDate = document.getElementById('widget-date');
     let lastMinute = '';
 
     function updateClock() {
@@ -489,42 +504,21 @@
         const timeString = now.toLocaleTimeString(LOCALE, { hour: '2-digit', minute: '2-digit' });
         if (timeString === lastMinute) return;
         lastMinute = timeString;
-        const dateString = now.toLocaleDateString(LOCALE, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        if (taskClock) taskClock.textContent = timeString;
-        if (widgetTime) widgetTime.textContent = timeString;
-        if (widgetDate) widgetDate.textContent = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+        if (taskClock) {
+            taskClock.textContent = timeString;
+            taskClock.title = now.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
     }
     updateClock();
     setInterval(updateClock, 1000);
 
     /* ---------- CHANGEMENT DE LANGUE ---------- */
 
-    const langToggle = document.getElementById('lang-toggle');
-    if (langToggle) {
-        langToggle.addEventListener('change', function () {
-            const target = langToggle.dataset.href;
-            if (target) window.location.href = target + location.hash;
-        });
-        window.addEventListener('pageshow', function () {
-            langToggle.checked = langToggle.defaultChecked;
-        });
-    }
     document.querySelectorAll('[data-lang-link]').forEach(function (a) {
         a.addEventListener('click', function () {
             a.href = a.getAttribute('href').split('#')[0] + location.hash;
         });
     });
-
-    /* ---------- TERMINAL DU WIDGET ---------- */
-
-    function typeWidgetLines() {
-        const lines = document.querySelectorAll('.typewriter-container p');
-        lines.forEach(function (p, i) {
-            p.style.setProperty('--chars', p.textContent.length);
-            p.style.animationDelay = (i * 0.75) + 's';
-            p.classList.add('typed');
-        });
-    }
 
     /* ---------- WIDGET : DERNIERS DÉPÔTS GITHUB ---------- */
 
@@ -603,7 +597,6 @@
         if (booted) return;
         booted = true;
         document.body.classList.add('is-ready');
-        typeWidgetLines();
         openWindowFromHash();
     }
 
@@ -1036,6 +1029,7 @@
                 function (el) { return el.textContent.replace(/\s+/g, ' ').trim() === m.label; }
             );
             if (target) {
+                unfold(target);
                 const block = target.closest('.skill-card, .project-row, .project-item, .stage-mission, .but-section, .action-card, .skill-category') || target;
                 setTimeout(function () {
                     block.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });

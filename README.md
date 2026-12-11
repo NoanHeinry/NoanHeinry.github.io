@@ -28,6 +28,7 @@ Portfolio en ligne au style « système d'exploitation » : **https://noanheinry
 - Fenêtre **Résumé** (ou bouton « Recruteur pressé ? ») : l'essentiel du profil en 30 secondes.
 - Fenêtre **Terminal** : taper `help` pour la liste des commandes ; flèches haut et bas pour l'historique, `Tab` pour compléter.
 - Compétences : un clic sur une technologie affiche les projets où elle a servi.
+- Lecture rapide : les détails des projets, du stage et du suivi du BUT sont repliés (« Voir les détails », ou un clic sur une compétence) ; la recherche et les liens internes les ouvrent tout seuls.
 - BUT Info : chaque apprentissage critique renvoie vers ses preuves (projets, stage, documents).
 - Le widget de l'accueil affiche les derniers dépôts GitHub via l'API publique (mis en cache 30 minutes dans la session).
 - Écran verrouillé d'accueil : on arrive face à l'appareil vu de l'extérieur, en 3D (un écran, ou un téléphone en portrait). Un clic ou une touche fait entrer dans l'écran, puis il se déverrouille sur le bureau. Il n'apparaît tout seul qu'une fois par session, et jamais sur un lien direct vers une fenêtre. Ces transitions sont jouées même si le système demande de réduire les animations, puisque c'est le visiteur qui les déclenche.

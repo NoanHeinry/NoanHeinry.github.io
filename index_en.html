@@ -26,7 +26,7 @@
     <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
-    <link rel="stylesheet" href="style.css?v=20261211d" />
+    <link rel="stylesheet" href="style.css?v=20261211e" />
 </head>
 <body>
     
@@ -117,7 +117,6 @@
 
         <div class="center-screen">
             <div class="hero-logo">NOAN<span class="highlight">OS</span></div>
-            <div class="hero-subtitle">System ready. Waiting for input...</div>
             
             <div class="search-bar">
                 <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
@@ -126,26 +125,9 @@
                 <ul class="search-results" id="search-results" role="listbox" hidden></ul>
             </div>
             <button type="button" class="quick-btn" data-open="summary"><i class="fa-solid fa-bolt"></i> Short on time? 30-second summary</button>
-            <div class="language-switch">
-                <span class="flag" aria-hidden="true">🇫🇷</span>
-                <label class="switch">
-                    <input type="checkbox" id="lang-toggle" data-href="index.html" checked aria-label="Passer en français">
-                    <span class="slider round"></span>
-                </label>
-                <span class="flag" aria-hidden="true">🇬🇧</span>
-            </div>
         </div>
 
         <div class="system-widget">
-            <div class="widget-header">NOAN_OS v3.0 <span class="status-dot"></span></div>
-            <div class="widget-time" id="widget-time">00:00</div>
-            <div class="widget-date" id="widget-date">Loading...</div>
-            <div class="widget-separator"></div>
-            <div class="typewriter-container">
-                <p>> Initializing portfolio...</p>
-                <p>> User: <span class="t-accent">Recruiter</span> detected.</p>
-                <p>> Status: <span class="t-ok">Ready to work</span>.</p>
-            </div>
             <div class="gh-feed" id="gh-feed" data-user="NoanHeinry">
                 <div class="gh-head"><i class="fa-brands fa-github"></i> Latest GitHub repos</div>
                 <ul class="gh-list" id="gh-list">
@@ -210,7 +192,6 @@
                         </a>
                     </div>
                 </div>
-                <p>Currently in my 3rd year of a Computer Science degree (BUT) at IUT de Laval, I am looking for a <strong>12 to 16 week internship</strong> in software development starting <strong>March 22nd, 2027</strong>, in Rennes, Laval or nearby.</p>
                 <div class="stage-chips about-chips">
                     <span class="stage-chip"><i class="fa-solid fa-location-dot"></i> Rennes, Laval and nearby</span>
                     <span class="stage-chip"><i class="fa-solid fa-calendar"></i> From March 22nd, 2027</span>
@@ -244,7 +225,7 @@
                 <h3><i class="fa-solid fa-language"></i> Languages</h3>
                 <ul>
                     <li><i class="fa-solid fa-comment"></i> <span><strong>French</strong>: native speaker</span></li>
-                    <li><i class="fa-solid fa-comments"></i> <span><strong>English</strong>: reading technical documentation, writing reports and emails</span></li>
+                    <li><i class="fa-solid fa-comments"></i> <span><strong>English</strong>: technical documentation, reports and emails</span></li>
                 </ul>
 
                 <h3>Strengths & Assets</h3>
@@ -278,7 +259,11 @@
                         <div class="project-info">
                             <p class="project-meta"><span class="project-badge">New</span> Personal project, 2026</p>
                             <h3>Parquet</h3>
-                            <p class="project-desc">A live NBA dashboard and encyclopedia, in French: real-time scores, box scores, shot charts, profiles for all 30 franchises and more than 5,000 players, a player comparison tool, a playoff bracket and a "Guess who?" game. Python server with an SQLite cache, hand-drawn SVG charts, an installable app (PWA) that also runs on Android. A GitHub Actions pipeline runs unit and UI tests before every automatic deployment.</p>
+                            <p class="project-desc">A live NBA dashboard in French: scores, stats and profiles for more than 5,000 players.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Show details</span><span class="more-hide">Hide details</span></summary>
+                                <p class="project-desc">A live NBA dashboard and encyclopedia, in French: real-time scores, box scores, shot charts, profiles for all 30 franchises and more than 5,000 players, a player comparison tool, a playoff bracket and a "Guess who?" game. Python server with an SQLite cache, hand-drawn SVG charts, an installable app (PWA) that also runs on Android. A GitHub Actions pipeline runs unit and UI tests before every automatic deployment.</p>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>JavaScript</li><li>SQLite</li><li>SVG</li><li>PWA</li><li>GitHub Actions</li></ul>
                                 <a href="https://github.com/NoanHeinry/parquet-nba" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-brands fa-github"></i> Source code</a>
@@ -302,7 +287,11 @@
                         <div class="project-info">
                             <p class="project-meta">University team project (3 people), 3rd year, 2026</p>
                             <h3>Code Quality &amp; Testing</h3>
-                            <p class="project-desc">Setting up code quality tools on a small e-commerce app (React and an Express API with SQLite): Prettier and ESLint, Jest tests with coverage thresholds, Git hooks with Husky and lint-staged, Lighthouse CI audits. Protected main branch, pull requests and Conventional Commits.</p>
+                            <p class="project-desc">Code quality tooling on a React and Express app: linting, tests, Git hooks and automated audits.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Show details</span><span class="more-hide">Hide details</span></summary>
+                                <p class="project-desc">Setting up code quality tools on a small e-commerce app (React and an Express API with SQLite): Prettier and ESLint, Jest tests with coverage thresholds, Git hooks with Husky and lint-staged, Lighthouse CI audits. Protected main branch, pull requests and Conventional Commits.</p>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Express</li><li>Jest</li><li>ESLint</li><li>Tailwind CSS</li></ul>
                                 <a href="https://github.com/xChihab/code-quality-testing-evaluation" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-brands fa-github"></i> Source code</a>
@@ -314,7 +303,10 @@
                         <div class="project-info">
                             <p class="project-meta">Labs and tutorials, 3rd year, 2026</p>
                             <h3>Third-year lab work</h3>
-                            <ul class="project-tp-list">
+                            <p class="project-desc">Seven third-year modules: databases, machine learning, generative AI, testing, algorithms, cybersecurity and GitLab.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Show details</span><span class="more-hide">Hide details</span></summary>
+                                <ul class="project-tp-list">
                                 <li><i class="fa-solid fa-database"></i><span><strong>Databases (R5.10)</strong>: SQLite transactions, Redis for sessions, caching, rate limiting and real-time updates, a search engine with Elasticsearch, all running in Docker.</span></li>
                                 <li><i class="fa-solid fa-brain"></i><span><strong>Machine learning (R5.12)</strong>: regressions, KNN, decision trees, Naive Bayes, ensemble learning, pipelines and model selection with scikit-learn, on an NBA dataset.</span></li>
                                 <li><i class="fa-solid fa-robot"></i><span><strong>Generative AI (R5.05, R5.12)</strong>: context engineering, structured outputs, RAG and a conversational agent with tools built on Google ADK (Gemini).</span></li>
@@ -323,6 +315,7 @@
                                 <li><i class="fa-solid fa-shield-halved"></i><span><strong>Cybersecurity (R5.08)</strong>: a CTF-style web challenge to exploit in a Docker container.</span></li>
                                 <li><i class="fa-brands fa-gitlab"></i><span><strong>GitLab (R5.09)</strong>: a GitLab CI pipeline for a Docker Compose app and a team presentation of a course on GitLab.</span></li>
                             </ul>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Redis</li><li>Elasticsearch</li><li>scikit-learn</li><li>Robot Framework</li><li>Java</li></ul>
                             </div>
@@ -348,8 +341,12 @@
                         <div class="project-info">
                             <p class="project-meta">University team project (4 people), 2025</p>
                             <h3>EcoGest UM</h3>
-                            <p class="project-desc">The university's web platform for giving objects a second life: students, teachers and heads of department exchange and reserve them and manage a shared inventory. Secure login and a dashboard tailored to each role.</p>
-                            <p class="project-role"><strong>My role:</strong> database design, where I did the largest share (34%), plus needs analysis and PHP development.</p>
+                            <p class="project-desc">The university's platform for giving objects a second life. I designed most of the database.</p>
+                            <details class="more">
+                                <summary><span class="more-show">Show details</span><span class="more-hide">Hide details</span></summary>
+                                <p class="project-desc">The university's web platform for giving objects a second life: students, teachers and heads of department exchange and reserve them and manage a shared inventory. Secure login and a dashboard tailored to each role.</p>
+                                <p class="project-role"><strong>My role:</strong> database design, where I did the largest share (34%), plus needs analysis and PHP development.</p>
+                            </details>
                             <div class="project-foot">
                                 <ul class="project-tags" aria-label="Technologies"><li>PHP</li><li>MVC</li><li>MySQL</li><li>Apache</li></ul>
                                 <a href="documents/EcoGestUM.pdf" target="_blank" rel="noopener noreferrer" class="btn"><i class="fa-solid fa-file-pdf"></i> Presentation</a>
@@ -404,7 +401,7 @@
                     </div>
                 </div>
 
-                <p>R2 is a creative and digital agency (Paris & Rennes, ~30 people) specialised in brand strategy, video production and digital. As part of the development team alongside my supervisor, I handled feature development, optimisation and maintenance on three web platforms, working autonomously through client tickets.</p>
+                <p class="stage-intro">At a creative agency in Rennes, I improved three live websites, working autonomously through client tickets.</p>
 
                 <h3><i class="fa-solid fa-list-check"></i> Missions</h3>
                 <div class="project-grid stage-missions">
@@ -467,8 +464,11 @@
                     </div>
                 </div>
 
-                <h3><i class="fa-solid fa-graduation-cap"></i> Degree competencies applied</h3>
-                <ul class="stage-comps">
+                <details class="more more-section">
+
+                    <summary><h3><i class="fa-solid fa-graduation-cap"></i> Degree competencies applied</h3></summary>
+
+                    <ul class="stage-comps">
                         <li><span class="stage-comp-tag">C1</span><div><strong>Realize</strong><span>Responsive front-end (SCSS, React), Gutenberg blocks, video modal.</span></div></li>
                         <li><span class="stage-comp-tag">C2</span><div><strong>Optimize</strong><span>Server-side pagination for 1,800 projects, background jobs (WP-Cron).</span></div></li>
                         <li><span class="stage-comp-tag">C3</span><div><strong>Administer</strong><span>Continuous deployment (GitHub Actions, rsync) to Kinsta, server cache management.</span></div></li>
@@ -477,8 +477,15 @@
                         <li><span class="stage-comp-tag">C6</span><div><strong>Collaborate</strong><span>Work with project managers and the design team, team meetings, Slack.</span></div></li>
                 </ul>
 
-                <h3><i class="fa-solid fa-seedling"></i> What I learned</h3>
-                <p>I moved from a school approach, writing code in isolation, to a professional workflow: rigorous versioning, separate environments, automated deployment, ticket tracking and prioritisation. I deepened my knowledge of WordPress internals (REST API, WP-Cron, WP-CLI) and discovered Headless architecture with React.</p>
+                </details>
+
+                <details class="more more-section">
+
+                    <summary><h3><i class="fa-solid fa-seedling"></i> What I learned</h3></summary>
+
+                    <p>I moved from a school approach, writing code in isolation, to a professional workflow: rigorous versioning, separate environments, automated deployment, ticket tracking and prioritisation. I deepened my knowledge of WordPress internals (REST API, WP-Cron, WP-CLI) and discovered Headless architecture with React.</p>
+
+                </details>
             </div>
         </div>
 
@@ -634,15 +641,17 @@
             </div>
             <div class="window-content but-container">
                 <h2 class="doc-title"><i class="fa-solid fa-graduation-cap"></i> Computer Science degree: skills assessment</h2>
-                <p class="but-intro">Self-assessment at the start of third year (October 2026), after my internship at R2. Each learning outcome links to what proves it: click a proof to open it.</p>
+                <p class="but-intro">My self-assessment from October 2026, after the internship. Open a competency to see the details and proofs.</p>
                 <p class="but-legend" aria-label="Levels"><span class="lvl lvl-ok">Acquired</span> I do it on my own and can show it<span class="but-legend-sep"></span><span class="lvl lvl-wip">In progress</span> already practised, still to strengthen</p>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Competency 1: Develop</h3>
                         <span class="but-score">3 acquired · 1 in progress</span>
                     </div>
-                    <span class="but-subtitle">Go from requirements to a complete application</span>
+                        <span class="but-subtitle">Go from requirements to a complete application</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr><th scope="col">Learning outcome</th><th scope="col">Level</th><th scope="col">What I can do</th><th scope="col">Proof</th></tr>
@@ -695,14 +704,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Competency 2: Optimise</h3>
                         <span class="but-score">4 in progress</span>
                     </div>
-                    <span class="but-subtitle">Select suitable algorithms for a given problem</span>
+                        <span class="but-subtitle">Select suitable algorithms for a given problem</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr><th scope="col">Learning outcome</th><th scope="col">Level</th><th scope="col">What I can do</th><th scope="col">Proof</th></tr>
@@ -753,14 +764,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Competency 3: Administer</h3>
                         <span class="but-score">2 acquired · 1 in progress</span>
                     </div>
-                    <span class="but-subtitle">Deploy services in a network architecture</span>
+                        <span class="but-subtitle">Deploy services in a network architecture</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr><th scope="col">Learning outcome</th><th scope="col">Level</th><th scope="col">What I can do</th><th scope="col">Proof</th></tr>
@@ -801,14 +814,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Competency 4: Manage data</h3>
                         <span class="but-score">4 acquired</span>
                     </div>
-                    <span class="but-subtitle">Optimise a database, connect it to an application and secure it</span>
+                        <span class="but-subtitle">Optimise a database, connect it to an application and secure it</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr><th scope="col">Learning outcome</th><th scope="col">Level</th><th scope="col">What I can do</th><th scope="col">Proof</th></tr>
@@ -859,14 +874,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Competency 5: Manage projects</h3>
                         <span class="but-score">3 acquired · 1 in progress</span>
                     </div>
-                    <span class="but-subtitle">Run a project according to client and user business needs</span>
+                        <span class="but-subtitle">Run a project according to client and user business needs</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr><th scope="col">Learning outcome</th><th scope="col">Level</th><th scope="col">What I can do</th><th scope="col">Proof</th></tr>
@@ -918,14 +935,16 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
 
-                <section class="but-section">
-                    <div class="but-head">
+                <details class="but-section">
+                    <summary class="but-summary">
+                        <div class="but-head">
                         <h3>Competency 6: Collaborate</h3>
                         <span class="but-score">4 acquired</span>
                     </div>
-                    <span class="but-subtitle">Work in an IT team</span>
+                        <span class="but-subtitle">Work in an IT team</span>
+                    </summary>
                     <table class="but-table">
                         <thead>
                             <tr><th scope="col">Learning outcome</th><th scope="col">Level</th><th scope="col">What I can do</th><th scope="col">Proof</th></tr>
@@ -975,7 +994,7 @@
                             </tr>
                         </tbody>
                     </table>
-                </section>
+                </details>
             </div>
         </div>
 
@@ -1062,8 +1081,8 @@
         <button type="button" class="task-btn lock-btn" data-lock aria-label="Lock" title="Lock"><i class="fa-solid fa-lock"></i></button>
     </div>
 
-    <script src="script.js?v=20261211d"></script>
-    <script src="life.js?v=20261211d"></script>
-    <script src="terminal.js?v=20261211d"></script>
+    <script src="script.js?v=20261211e"></script>
+    <script src="life.js?v=20261211e"></script>
+    <script src="terminal.js?v=20261211e"></script>
 </body>
 </html>
