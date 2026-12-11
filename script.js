@@ -626,14 +626,13 @@
         const world = lock.querySelector('.lock-world');
         const room = lock.querySelector('.lock-room');
         const screen = lock.querySelector('.device-screen');
-        const glass = lock.querySelector('.dev-glass');
         const enterBtn = lock.querySelector('.lock-enter');
         const realScreen = lock.querySelector(':scope > .lockscreen');
         const behind = Array.prototype.filter.call(document.body.children, function (el) {
             return el !== lock && el.tagName !== 'SCRIPT';
         });
         const ZERO = 'translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg)';
-        let cam = null, layers = [], state = 'hidden', tickTimer = 0;
+        let cam = null, target = null, layers = [], state = 'hidden', tickTimer = 0;
 
         // Copie de l'écran verrouillé affichée sur l'appareil
         const mini = realScreen.cloneNode(true);
@@ -671,14 +670,14 @@
             const bzBack = -D - bd * 0.62;
             const armTop = H * 0.42;
             const armDy = floor - bt - armTop, armDz = (bzBack + bd * 0.18) + D;
-            const pw = u * 2.6, pd = u * 1.5;
+            const pw = u * 1.8, pd = u * 1.05;
             const pzFront = phone ? H * 0.12 : W * 0.13;
-            const px = W / 2 - pw * 0.3;
+            const px = W / 2 - pw * 0.32;
             const v = {
                 '--W': W + 'px', '--H': H + 'px', '--b': b + 'px', '--D': D + 'px',
-                '--r': r + 'px', '--sr': (phone ? r - b : 3) + 'px',
+                '--sr': (phone ? r - b : 3) + 'px',
                 '--floor': floor + 'px', '--px': px + 'px', '--pw': pw + 'px', '--pd': pd + 'px',
-                '--ph': (u * 2) + 'px', '--pz-front': pzFront + 'px', '--pz-back': (pzFront - pd) + 'px',
+                '--ph': (u * 0.9) + 'px', '--pz-front': pzFront + 'px', '--pz-back': (pzFront - pd) + 'px',
                 '--bw': bw + 'px', '--bd': bd + 'px', '--bt': bt + 'px', '--bz-back': bzBack + 'px',
                 '--aw': (W * 0.2) + 'px', '--arm-top': armTop + 'px',
                 '--arm-l': Math.hypot(armDy, armDz) + 'px', '--arm-a': (Math.atan2(armDz, armDy) * 180 / Math.PI) + 'deg',
@@ -692,17 +691,9 @@
             Object.keys(v).forEach(function (k) { lock.style.setProperty(k, v[k]); });
             lock.classList.toggle('is-phone', phone);
 
-            // Épaisseur : couches d'aluminium empilées derrière la vitre
-            const n = phone ? 18 : 16;
-            layers.forEach(function (l) { l.remove(); });
-            layers = [];
-            for (let i = n; i >= 1; i--) {
-                const l = document.createElement('div');
-                l.className = 'dev-layer' + (i === n ? ' is-back' : '');
-                l.style.transform = 'translateZ(' + (-D * i / n).toFixed(2) + 'px)';
-                world.insertBefore(l, glass);
-                layers.push(l);
-            }
+            // Épaisseur : une bande d'aluminium fine qui fait le tour de l'appareil
+            // (quelques facettes étroites au lieu de couches empilées de la taille de l'écran)
+            buildEdge(W + b * 2, H + b * 2, -b, -b, (phone ? r - b : 3) + b, D, phone ? 6 : 2);
 
             // Caméra : vue plongeante de trois quarts, l'appareil à environ la moitié de la largeur
             const p = u * 2.2;
@@ -714,7 +705,42 @@
                 z: z, ax: -18, ay: phone ? 24 : 30
             };
             cam.base = { ax: cam.ax, ay: cam.ay };
+            target = { ax: cam.ax, ay: cam.ay };
             world.style.transform = camString(cam);
+        }
+
+        function buildEdge(w, h, x0, y0, R, D, k) {
+            layers.forEach(function (l) { l.remove(); });
+            layers = [];
+            const corners = [[x0 + R, y0 + R, 180], [x0 + w - R, y0 + R, 270], [x0 + w - R, y0 + h - R, 0], [x0 + R, y0 + h - R, 90]];
+            const pts = [];
+            corners.forEach(function (c) {
+                for (let i = 0; i <= k; i++) {
+                    const a = (c[2] + 90 * i / k) * Math.PI / 180;
+                    pts.push([c[0] + R * Math.cos(a), c[1] + R * Math.sin(a)]);
+                }
+            });
+            const frag = document.createDocumentFragment();
+            pts.forEach(function (P, i) {
+                const Q = pts[(i + 1) % pts.length];
+                const dx = Q[0] - P[0], dy = Q[1] - P[1], len = Math.hypot(dx, dy);
+                if (len < 0.5) return;
+                // lumière venant du haut à gauche : facettes du haut claires, du bas sombres
+                const nx = dy / len, ny = -dx / len;
+                const lum = Math.max(0, Math.min(1, 0.5 - ny * 0.38 - nx * 0.12));
+                const c = function (t) { return Math.round(92 + (232 - 92) * t); };
+                const el = document.createElement('div');
+                el.className = 'dev-side';
+                el.style.width = (len + 0.8).toFixed(2) + 'px';
+                el.style.height = D.toFixed(2) + 'px';
+                el.style.background = 'linear-gradient(180deg, rgb(' + c(Math.min(1, lum + 0.25)) + ',' + c(Math.min(1, lum + 0.25)) + ',' + (c(Math.min(1, lum + 0.25)) + 4) + ') 0, ' +
+                    'rgb(' + c(lum) + ',' + c(lum) + ',' + (c(lum) + 5) + ') 18%, rgb(' + c(lum * 0.7) + ',' + c(lum * 0.7) + ',' + (c(lum * 0.7) + 5) + ') 100%)';
+                el.style.transform = 'translate(' + P[0].toFixed(2) + 'px, ' + P[1].toFixed(2) + 'px) rotateZ(' +
+                    (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(3) + 'deg) rotateX(-90deg)';
+                frag.appendChild(el);
+                layers.push(el);
+            });
+            world.insertBefore(frag, screen);
         }
 
         function stopAnimations() {
@@ -734,18 +760,24 @@
             behind.forEach(function (el) { el.inert = locked; });
         }
 
-        // La caméra suit un peu la souris (vue extérieure seulement)
+        // La caméra suit un peu la souris (vue extérieure seulement), avec un amorti
         let raf = 0;
+        function stepTilt() {
+            raf = 0;
+            if (state !== 'outside') return;
+            const dx = target.ax - cam.ax, dy = target.ay - cam.ay;
+            cam.ax += dx * 0.08;
+            cam.ay += dy * 0.08;
+            world.style.transform = camString(cam);
+            if (Math.abs(dx) + Math.abs(dy) > 0.01) raf = requestAnimationFrame(stepTilt);
+        }
         function onMove(e) {
-            if (state !== 'outside' || raf) return;
+            if (state !== 'outside') return;
             const mx = e.clientX / window.innerWidth - 0.5;
             const my = e.clientY / window.innerHeight - 0.5;
-            raf = requestAnimationFrame(function () {
-                raf = 0;
-                cam.ay = cam.base.ay - mx * 10;
-                cam.ax = cam.base.ax + my * 5;
-                world.style.transform = camString(cam);
-            });
+            target.ay = cam.base.ay - mx * 10;
+            target.ax = cam.base.ax + my * 5;
+            if (!raf) raf = requestAnimationFrame(stepTilt);
         }
         if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
             window.addEventListener('pointermove', onMove, { passive: true });
@@ -777,10 +809,10 @@
             room.getAnimations().forEach(function (an) { an.finish(); });
             lock.classList.add('is-zooming');
             const zoom = { duration: 1500, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' };
-            const radius = getComputedStyle(screen).borderTopLeftRadius;
+            // Fin du zoom : la version plein écran apparaît en fondu par-dessus la copie (coins compris)
             Promise.all([
                 play(world, [{ transform: camString(cam) }, { transform: ZERO }], zoom),
-                play(screen, [{ borderRadius: radius }, { borderRadius: '0px' }], zoom)
+                play(realScreen, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: 1380, fill: 'forwards' })
             ]).then(unlock);
         }
 
@@ -818,11 +850,10 @@
                 { duration: 650, easing: 'cubic-bezier(.3, 0, .2, 1)' })
                 .then(function () { return new Promise(function (r) { setTimeout(r, 350); }); })
                 .then(function () {
-                    const radius = getComputedStyle(screen).borderTopLeftRadius;
                     const back = { duration: 1400, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'both' };
                     const anims = [
                         play(world, [{ transform: ZERO }, { transform: camString(cam) }], back),
-                        play(screen, [{ borderRadius: '0px' }, { borderRadius: radius }], back)
+                        play(realScreen, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'both' })
                     ];
                     lock.classList.remove('is-inside');
                     return Promise.all(anims);
