@@ -41,20 +41,11 @@
     font-display: swap;
 }
 
-/* Horloge de l'écran verrouillé : Inter (dans l'esprit de SF Pro, la police des iPhone) */
+/* Horloge de l'écran verrouillé et logo NOANOS du bureau : Inter */
 @font-face {
     font-family: 'Inter';
     src: url('fonts/inter.woff2') format('woff2');
     font-weight: 100 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* Logo NOANOS du bureau : Instrument Serif */
-@font-face {
-    font-family: 'Instrument Serif';
-    src: url('fonts/instrument-serif.woff2') format('woff2');
-    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
@@ -221,11 +212,12 @@ h1, h2, h3,
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    font: 400 32vw/1 'Instrument Serif', serif;
-    letter-spacing: -0.02em;
+    margin-left: 0.15em;
+    font: 200 11.5vw/1 'Inter', sans-serif;
+    letter-spacing: 0.3em;
     white-space: nowrap;
     color: transparent;
-    -webkit-text-stroke: 1px rgba(185, 154, 248, 0.16);
+    -webkit-text-stroke: 1px rgba(185, 154, 248, 0.18);
     pointer-events: none;
     user-select: none;
 }
@@ -303,10 +295,11 @@ h1, h2, h3,
 
 .hero-logo {
     margin-bottom: 28px;
-    font-family: 'Instrument Serif', serif;
-    font-size: clamp(4rem, 9vw, 7rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    margin-right: -0.38em;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 300;
+    letter-spacing: 0.38em;
     line-height: 1;
     color: var(--text);
     user-select: none;
@@ -315,11 +308,11 @@ h1, h2, h3,
 /* « OS » dans un bloc violet, comme une étiquette */
 .hero-logo .highlight {
     display: inline-block;
-    margin-left: 0.06em;
-    padding: 0.04em 0.14em 0;
+    margin-left: 0;
+    padding: 0.16em 0 0.16em 0.38em;
     background: var(--accent);
     color: var(--accent-ink);
-    line-height: 0.95;
+    font-weight: 600;
 }
 
 .search-bar {
