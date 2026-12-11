@@ -319,7 +319,7 @@ h1, h2, h3,
     font-family: 'Inter', sans-serif;
     font-size: clamp(2.4rem, 5vw, 3.6rem);
     font-weight: 300;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.02em;
     line-height: 1;
     color: var(--text);
     user-select: none;
