@@ -8,12 +8,14 @@
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#1a0b2e" />
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a0b2e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23bd93f9'%3EN%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a0b2e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23bd93f9'%3EN%3C/text%3E%3C/svg%3E" />
     <!-- Page autonome : styles intégrés pour fonctionner quelle que soit l'adresse demandée -->
     <style>
+        /* Adresses absolues : la page est servie pour n'importe quel chemin inconnu */
+        @font-face { font-family: 'Geist'; src: url('/fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: 'Geist Mono'; src: url('/fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: 'Space Grotesk'; src: url('/fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
         :root {
             --surface: #17121f;
             --card: #1e1829;
@@ -29,7 +31,7 @@
             --accent-ink: #1b1030;
             --bad: #ff8080;
             --ok: #63db8f;
-            --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+            --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
         }
 
         * { box-sizing: border-box; }
@@ -43,7 +45,7 @@
             padding: 24px 16px;
             background: #0e0a16;
             color: var(--text);
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
@@ -59,7 +61,7 @@
         .window {
             position: relative;
             width: min(560px, 100%);
-            border-radius: 14px;
+            border-radius: 4px;
             overflow: hidden;
             background: var(--surface);
             border: 1px solid var(--accent);
@@ -79,7 +81,7 @@
         }
 
         .dots { display: flex; gap: 6px; }
-        .dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(27, 16, 48, 0.2); }
+        .dots span { width: 12px; height: 12px; border-radius: 2px; background: rgba(27, 16, 48, 0.2); }
         .dots span:last-child { background: #e5484d; }
 
         .content { padding: 28px 28px 30px; }
@@ -93,8 +95,9 @@
 
         h1 {
             margin: 0 0 10px;
+            font-family: 'Space Grotesk', 'Geist', sans-serif;
             font-size: 1.75rem;
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.01em;
             line-height: 1.2;
         }
@@ -104,7 +107,7 @@
         .log {
             margin: 18px 0 22px;
             padding: 12px 14px;
-            border-radius: 10px;
+            border-radius: 3px;
             background: #0c0912;
             border: 1px solid var(--border);
             font-family: var(--mono);
@@ -127,7 +130,7 @@
             gap: 8px;
             padding: 10px 18px;
             border: 1px solid transparent;
-            border-radius: 8px;
+            border-radius: 3px;
             background: var(--accent);
             color: var(--accent-ink);
             font-size: 0.9375rem;

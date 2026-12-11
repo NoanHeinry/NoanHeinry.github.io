@@ -5,6 +5,32 @@
    Contrastes vérifiés (WCAG AA) : texte ≥ 4,5:1 sur toutes les surfaces.
    ========================================================================== */
 
+/* ---------- 0. POLICES (hébergées avec le site, licence SIL OFL : voir fonts/) ---------- */
+
+@font-face {
+    font-family: 'Geist';
+    src: url('fonts/geist.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Geist Mono';
+    src: url('fonts/geist-mono.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Space Grotesk';
+    src: url('fonts/space-grotesk.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* ---------- 1. JETONS ---------- */
 
 :root {
@@ -38,9 +64,9 @@
     --close: #e5484d;
 
     /* Typographie */
-    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-    --brand: 'Orbitron', 'Inter', sans-serif;
+    --font: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    --brand: 'Space Grotesk', 'Geist', sans-serif;
 
     --fs-xs: 0.8125rem;   /* 13 px : méta, légendes */
     --fs-sm: 0.875rem;    /* 14 px : cartes, tableaux */
@@ -49,9 +75,9 @@
     --fs-xl: 1.375rem;    /* 22 px : titres de fenêtre */
 
     /* Formes et mouvement */
-    --r-sm: 6px;
-    --r-md: 10px;
-    --r-lg: 14px;
+    --r-sm: 2px;
+    --r-md: 3px;
+    --r-lg: 4px;
     --taskbar-h: 48px;
     --ease: cubic-bezier(.2, .8, .2, 1);
 
@@ -112,6 +138,17 @@ button {
 @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
+}
+
+/* Titres : police de titrage */
+h1, h2, h3,
+.window-content h2,
+.window-content h3,
+.widget-time,
+.ls-time,
+.ls-name,
+.profile-name {
+    font-family: var(--brand);
 }
 
 /* ---------- 3. BUREAU ---------- */
@@ -217,8 +254,9 @@ button {
     margin-bottom: 8px;
     font-family: var(--brand);
     font-size: clamp(3.4rem, 8vw, 6rem);
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
     color: var(--text);
     user-select: none;
 }
@@ -325,7 +363,7 @@ button {
     align-items: center;
     gap: 12px;
     padding: 9px 12px;
-    border-radius: 8px;
+    border-radius: var(--r-md);
     cursor: pointer;
     font-size: var(--fs-md);
     color: var(--text);
@@ -367,7 +405,7 @@ button {
     gap: 8px;
     margin-top: 16px;
     padding: 8px 16px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     border: 1px solid var(--accent-line);
     background: var(--surface);
     color: var(--text);
@@ -399,7 +437,7 @@ button {
     display: flex;
     align-items: center;
     gap: 12px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     background: var(--surface);
     border: 1px solid var(--border);
     pointer-events: auto;
@@ -429,7 +467,7 @@ button {
     cursor: pointer;
     background: var(--raised);
     border: 1px solid var(--accent-line);
-    border-radius: 999px;
+    border-radius: var(--r-md);
     transition: background 0.3s;
 }
 
@@ -440,7 +478,7 @@ button {
     top: 50%;
     width: 16px;
     height: 16px;
-    border-radius: 50%;
+    border-radius: var(--r-sm);
     background: var(--text);
     transform: translateY(-50%);
     transition: transform 0.3s var(--ease), background 0.3s;
@@ -563,7 +601,7 @@ button {
     gap: 1px;
     margin: 0 -8px;
     padding: 6px 8px;
-    border-radius: 8px;
+    border-radius: var(--r-md);
     color: var(--text);
     font-size: var(--fs-sm);
     font-weight: 600;
@@ -692,7 +730,7 @@ button {
     display: grid;
     place-items: center;
     border: none;
-    border-radius: 7px;
+    border-radius: var(--r-md);
     cursor: pointer;
     font-size: 0.8rem;
     transition: background 0.15s, transform 0.1s;
@@ -743,7 +781,7 @@ button {
 .window-content::-webkit-scrollbar-thumb {
     background: var(--border-strong);
     border: 3px solid var(--surface);
-    border-radius: 6px;
+    border-radius: var(--r-md);
 }
 
 .window-content > :first-child {
@@ -830,7 +868,7 @@ button {
     gap: 8px;
     padding: 9px 16px;
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: var(--r-md);
     background: var(--accent);
     color: var(--accent-ink);
     font-size: var(--fs-sm);
@@ -880,7 +918,7 @@ button {
     height: 160px;
     margin: 0 auto 14px;
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: var(--r-md);
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
@@ -945,7 +983,7 @@ button {
     top: 7px;
     width: 10px;
     height: 10px;
-    border-radius: 50%;
+    border-radius: var(--r-sm);
     background: var(--surface);
     border: 2px solid var(--border-strong);
 }
@@ -1041,7 +1079,7 @@ button {
 .project-visual {
     width: 140px;
     height: 92px;
-    border-radius: 8px;
+    border-radius: var(--r-md);
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--raised);
@@ -1085,7 +1123,7 @@ button {
 
 .project-badge {
     padding: 1px 8px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     background: var(--accent-soft);
     border: 1px solid var(--accent-line);
     color: var(--accent);
@@ -1333,7 +1371,7 @@ button.skill-card {
     align-items: center;
     gap: 7px;
     padding: 4px 11px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     background: var(--card);
     border: 1px solid var(--border);
     font-size: var(--fs-xs);
@@ -1566,7 +1604,7 @@ a.mission-link:hover {
     align-items: center;
     gap: 6px;
     padding: 2px 9px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     font-size: 0.75rem;
     font-weight: 700;
     white-space: nowrap;
@@ -1881,7 +1919,7 @@ a.mission-link:hover {
 
 .life-screen {
     padding: 10px;
-    border-radius: 10px;
+    border-radius: var(--r-md);
     background: #1f1f1e;
     border: 1px solid #323231;
 }
@@ -1935,7 +1973,7 @@ a.mission-link:hover {
 .life-btn {
     padding: 7px 14px;
     border: 1px solid #3f3f3e;
-    border-radius: 6px;
+    border-radius: var(--r-md);
     background: #2a2a29;
     color: #f5f5f4;
     font-size: var(--fs-sm);
@@ -1973,7 +2011,7 @@ a.mission-link:hover {
 .life-field select {
     padding: 6px 8px;
     border: 1px solid #3f3f3e;
-    border-radius: 6px;
+    border-radius: var(--r-md);
     background: #2a2a29;
     color: #f5f5f4;
     font-family: var(--font);
@@ -2018,7 +2056,7 @@ a.mission-link:hover {
     margin-right: 6px;
     padding: 0 14px;
     border: none;
-    border-radius: 9px;
+    border-radius: var(--r-md);
     background: var(--accent);
     color: var(--accent-ink);
     font-size: var(--fs-sm);
@@ -2051,7 +2089,7 @@ a.mission-link:hover {
     height: 36px;
     padding: 0 12px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--r-md);
     background: transparent;
     color: var(--text-2);
     font-size: var(--fs-sm);
@@ -2123,7 +2161,7 @@ a.mission-link:hover {
     max-height: calc(100dvh - var(--taskbar-h) - 20px);
     overflow-y: auto;
     padding: 18px;
-    border-radius: 16px;
+    border-radius: var(--r-lg);
     background: var(--surface);
     border: 1px solid var(--border-strong);
 }
@@ -2143,7 +2181,7 @@ a.mission-link:hover {
 .start-profile img {
     width: 56px;
     height: 56px;
-    border-radius: 50%;
+    border-radius: var(--r-md);
     object-fit: cover;
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -2225,7 +2263,7 @@ a.mission-link:hover {
     align-items: center;
     gap: 12px;
     padding: 9px 10px;
-    border-radius: 8px;
+    border-radius: var(--r-md);
     color: var(--text-2);
     font-size: var(--fs-md);
     text-decoration: none;
@@ -2464,7 +2502,7 @@ a.mission-link:hover {
 .lock-lang {
     padding: 4px 10px;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--r-md);
     color: var(--text-2);
     text-decoration: none;
     transition: border-color 0.2s, color 0.2s;
@@ -2485,7 +2523,7 @@ a.mission-link:hover {
     height: 44px;
     padding: 0 8px 0 20px;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: var(--r-md);
     background: var(--room-desk);
     color: var(--text);
     font-size: var(--fs-sm);
@@ -2503,7 +2541,7 @@ a.mission-link:hover {
 
 .lock-enter kbd {
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     background: var(--accent);
     color: var(--accent-ink);
     font-family: var(--mono);
@@ -2562,9 +2600,9 @@ a.mission-link:hover {
 
 .ls-brand {
     font-family: var(--brand);
-    font-size: 0.95rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--text);
 }
 
@@ -2612,7 +2650,7 @@ a.mission-link:hover {
     width: 76px;
     height: 76px;
     margin-bottom: 12px;
-    border-radius: 50%;
+    border-radius: var(--r-md);
     object-fit: cover;
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -2624,6 +2662,36 @@ a.mission-link:hover {
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
+}
+
+.ls-tag {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border-strong);
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    text-transform: uppercase;
+}
+
+.ls-kicker {
+    margin-bottom: 4px;
+    padding: 3px 8px;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--r-sm);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.ls-what {
+    font-size: var(--fs-md);
+    color: var(--text-2);
 }
 
 .ls-role {
@@ -2638,7 +2706,7 @@ a.mission-link:hover {
     height: 42px;
     margin-top: 18px;
     padding: 0 22px;
-    border-radius: 999px;
+    border-radius: var(--r-md);
     background: var(--accent);
     color: var(--accent-ink);
     font-size: var(--fs-sm);
@@ -2772,7 +2840,7 @@ body.is-ready .taskbar {
     .icon-img {
         width: 46px;
         height: 46px;
-        border-radius: 13px;
+        border-radius: var(--r-md);
         margin-bottom: 4px;
     }
 
@@ -2813,7 +2881,7 @@ body.is-ready .taskbar {
         max-width: none !important;
         height: calc(100dvh - var(--taskbar-h) - 14px) !important;
         max-height: none !important;
-        border-radius: 18px 18px 0 0;
+        border-radius: var(--r-lg) var(--r-lg) 0 0;
         border-bottom: none;
     }
 
@@ -2927,7 +2995,7 @@ body.is-ready .taskbar {
 
     .start-btn {
         flex: 0 0 46px;
-        border-radius: 12px;
+        border-radius: var(--r-md);
     }
 
     .start-btn i,

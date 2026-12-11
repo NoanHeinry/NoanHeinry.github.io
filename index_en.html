@@ -21,10 +21,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://noanheinry.github.io/images/og-image-en.jpg" />
     <meta property="og:locale" content="en_GB" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a0b2e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23bd93f9'%3EN%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231a0b2e'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23bd93f9'%3EN%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
     <link rel="stylesheet" href="style.css" />
@@ -32,7 +31,7 @@
 <body>
     
     <div class="lock" id="lock" hidden role="dialog" aria-modal="true"
-        aria-label="NoanOS lock screen"
+        aria-label="Lock screen of Noan Heinry’s portfolio"
         data-label="Unlock" data-welcome="Welcome">
         <div class="lock-room" aria-hidden="true">
             <div class="lock-world">
@@ -50,7 +49,7 @@
         </div>
 
         <div class="lock-bar">
-            <span>noanheinry.github.io</span>
+            <span>Portfolio · noanheinry.github.io</span>
             <a class="lock-lang" href="index.html" hreflang="fr"
                 lang="fr">Français</a>
         </div>
@@ -59,7 +58,7 @@
 
         <div class="lockscreen" aria-hidden="true">
             <div class="ls-top">
-                <span class="ls-brand">NOAN<b>OS</b></span>
+                <span class="ls-brand">NOAN<b>OS</b> <span class="ls-tag">Portfolio</span></span>
                 <span class="ls-status"><i class="fa-solid fa-wifi"></i><i
                         class="fa-solid fa-battery-three-quarters"></i></span>
             </div>
@@ -69,8 +68,10 @@
             </div>
             <div class="ls-user">
                 <img src="images/avatar.jpg" alt="" width="76" height="76">
+                <span class="ls-kicker">Portfolio</span>
                 <p class="ls-name">Noan Heinry</p>
-                <span class="ls-role">Computer Science student · looking for an internship from March 2027</span>
+                <span class="ls-what">Computer Science student · web development</span>
+                <span class="ls-role">Looking for an internship from March 2027</span>
                 <span class="ls-unlock"><i class="fa-solid fa-lock" data-ls-icon></i> <span
                         data-ls-label>Unlock</span></span>
             </div>
@@ -1044,6 +1045,7 @@
         <div class="start-actions">
             <a href="documents/CV_Noan_EN.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Download my resume</a>
             <a href="mailto:heinry.noan16@gmail.com"><i class="fa-solid fa-envelope"></i> Email me</a>
+            <a href="#" role="button" data-lock><i class="fa-solid fa-lock"></i> Lock (back to the start screen)</a>
             <a href="index.html" data-lang-link><i class="fa-solid fa-language"></i> Version française</a>
         </div>
     </div>
@@ -1060,6 +1062,7 @@
         <button type="button" class="task-btn" onclick="openWindow('contact')"><i class="fa-solid fa-envelope"></i> Contact</button>
         <button type="button" class="task-btn is-desktop-only" onclick="openWindow('terminal')"><i class="fa-solid fa-terminal"></i> Terminal</button>
         <div class="clock" id="clock">12:00</div>
+        <button type="button" class="task-btn lock-btn" data-lock aria-label="Lock" title="Lock"><i class="fa-solid fa-lock"></i></button>
     </div>
 
     <script src="script.js"></script>

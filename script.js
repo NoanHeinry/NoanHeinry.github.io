@@ -594,14 +594,24 @@
         });
     }
 
-    /* ---------- ÉCRAN VERROUILLÉ : VUE EXTÉRIEURE, ZOOM, DÉVERROUILLAGE ---------- */
+    /* ---------- ÉCRAN VERROUILLÉ : VUE EXTÉRIEURE, ZOOM, DÉVERROUILLAGE, RETOUR ---------- */
 
     const lock = document.getElementById('lock');
+    let booted = false;
 
     function finishBoot() {
+        if (booted) return;
+        booted = true;
         document.body.classList.add('is-ready');
         typeWidgetLines();
         openWindowFromHash();
+    }
+
+    // Les transitions de l'écran verrouillé sont déclenchées par le visiteur lui-même :
+    // elles sont jouées même quand le système demande de réduire les animations.
+    function play(el, frames, opts) {
+        if (!el.animate) return Promise.resolve();
+        return el.animate(frames, opts).finished.catch(function () {});
     }
 
     function hashTargetsWindow() {
@@ -610,15 +620,11 @@
         return !!(el && el.classList.contains('window'));
     }
 
-    function runLock() {
-        // Une fois par session ; jamais sur un lien direct vers une fenêtre
-        if (!lock || storage.get('noanos-unlocked') || hashTargetsWindow()) {
-            if (lock) lock.remove();
-            finishBoot();
-            return;
-        }
+    function setupLock() {
+        if (!lock) { finishBoot(); return; }
 
         const world = lock.querySelector('.lock-world');
+        const room = lock.querySelector('.lock-room');
         const screen = lock.querySelector('.device-screen');
         const glass = lock.querySelector('.dev-glass');
         const enterBtn = lock.querySelector('.lock-enter');
@@ -626,7 +632,8 @@
         const behind = Array.prototype.filter.call(document.body.children, function (el) {
             return el !== lock && el.tagName !== 'SCRIPT';
         });
-        let cam = null, entering = false, layers = [];
+        const ZERO = 'translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg)';
+        let cam = null, layers = [], state = 'hidden', tickTimer = 0;
 
         // Copie de l'écran verrouillé affichée sur l'appareil
         const mini = realScreen.cloneNode(true);
@@ -642,8 +649,8 @@
             lock.querySelectorAll('[data-ls-time]').forEach(function (el) { el.textContent = timeFmt.format(now); });
             lock.querySelectorAll('[data-ls-date]').forEach(function (el) { el.textContent = d.charAt(0).toUpperCase() + d.slice(1); });
         }
-        tick();
-        const tickTimer = setInterval(tick, 1000);
+        function startTick() { tick(); clearInterval(tickTimer); tickTimer = setInterval(tick, 1000); }
+        function stopTick() { clearInterval(tickTimer); }
 
         function camString(c) {
             return 'translate3d(' + c.x.toFixed(1) + 'px, ' + c.y.toFixed(1) + 'px, ' + c.z.toFixed(1) + 'px) ' +
@@ -710,10 +717,27 @@
             world.style.transform = camString(cam);
         }
 
-        // La caméra suit un peu la souris
+        function stopAnimations() {
+            [world, screen, realScreen, room].forEach(function (el) {
+                el.getAnimations().forEach(function (an) { an.cancel(); });
+            });
+        }
+
+        function setLabel(unlocked) {
+            const label = realScreen.querySelector('[data-ls-label]');
+            const icon = realScreen.querySelector('[data-ls-icon]');
+            if (label) label.textContent = unlocked ? lock.dataset.welcome : lock.dataset.label;
+            if (icon) icon.className = 'fa-solid ' + (unlocked ? 'fa-lock-open' : 'fa-lock');
+        }
+
+        function setBehind(locked) {
+            behind.forEach(function (el) { el.inert = locked; });
+        }
+
+        // La caméra suit un peu la souris (vue extérieure seulement)
         let raf = 0;
         function onMove(e) {
-            if (entering || raf) return;
+            if (state !== 'outside' || raf) return;
             const mx = e.clientX / window.innerWidth - 0.5;
             const my = e.clientY / window.innerHeight - 0.5;
             raf = requestAnimationFrame(function () {
@@ -726,49 +750,7 @@
         if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
             window.addEventListener('pointermove', onMove, { passive: true });
         }
-
-        function onResize() { if (!entering) layout(); }
-        window.addEventListener('resize', onResize);
-
-        function enter() {
-            if (entering) return;
-            entering = true;
-            storage.set('noanos-unlocked', '1');
-            window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('resize', onResize);
-            lock.removeEventListener('click', onClick);
-            document.removeEventListener('keydown', onKey, true);
-            lock.querySelector('.lock-room').getAnimations().forEach(function (a) { a.finish(); });
-            lock.classList.add('is-zooming');
-
-            const zoom = { duration: 1500, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' };
-            const radius = getComputedStyle(screen).borderTopLeftRadius;
-            Promise.all([
-                animate(world, [
-                    { transform: camString(cam) },
-                    { transform: camString({ x: 0, y: 0, z: 0, ax: 0, ay: 0 }) }
-                ], zoom),
-                animate(screen, [{ borderRadius: radius }, { borderRadius: '0px' }], zoom)
-            ]).then(unlock);
-        }
-
-        function unlock() {
-            lock.classList.add('is-inside');
-            const label = realScreen.querySelector('[data-ls-label]');
-            const icon = realScreen.querySelector('[data-ls-icon]');
-            if (label) label.textContent = lock.dataset.welcome;
-            if (icon) icon.className = 'fa-solid fa-lock-open';
-            setTimeout(function () {
-                behind.forEach(function (el) { el.inert = false; });
-                finishBoot();
-                animate(realScreen, [{ transform: 'none' }, { transform: 'translateY(-100%)' }],
-                    { duration: 700, easing: 'cubic-bezier(.7, 0, .25, 1)', fill: 'forwards' })
-                    .then(function () {
-                        clearInterval(tickTimer);
-                        lock.remove();
-                    });
-            }, reduceMotion ? 0 : 420);
-        }
+        window.addEventListener('resize', function () { if (state === 'outside') layout(); });
 
         function onClick(e) {
             if (e.target.closest('a')) return;   // lien de langue
@@ -781,14 +763,98 @@
             e.stopPropagation();
             enter();
         }
+        function listen(on) {
+            lock[on ? 'addEventListener' : 'removeEventListener']('click', onClick);
+            document[on ? 'addEventListener' : 'removeEventListener']('keydown', onKey, true);
+        }
 
+        // 1. Vue extérieure → la caméra entre dans l'écran
+        function enter() {
+            if (state !== 'outside') return;
+            state = 'moving';
+            listen(false);
+            storage.set('noanos-unlocked', '1');
+            room.getAnimations().forEach(function (an) { an.finish(); });
+            lock.classList.add('is-zooming');
+            const zoom = { duration: 1500, easing: 'cubic-bezier(.6, 0, .2, 1)', fill: 'forwards' };
+            const radius = getComputedStyle(screen).borderTopLeftRadius;
+            Promise.all([
+                play(world, [{ transform: camString(cam) }, { transform: ZERO }], zoom),
+                play(screen, [{ borderRadius: radius }, { borderRadius: '0px' }], zoom)
+            ]).then(unlock);
+        }
+
+        // 2. Écran verrouillé plein écran → il remonte et dévoile le bureau
+        function unlock() {
+            lock.classList.add('is-inside');
+            setLabel(true);
+            setTimeout(function () {
+                setBehind(false);
+                finishBoot();
+                play(realScreen, [{ transform: 'none' }, { transform: 'translateY(-100%)' }],
+                    { duration: 750, easing: 'cubic-bezier(.7, 0, .25, 1)', fill: 'forwards' })
+                    .then(function () {
+                        lock.hidden = true;
+                        stopTick();
+                        stopAnimations();
+                        state = 'hidden';
+                    });
+            }, 420);
+        }
+
+        // 3. Retour : l'écran verrouillé redescend sur le bureau, puis la caméra recule
+        function relock() {
+            if (state !== 'hidden') return;
+            state = 'moving';
+            if (typeof closeStartMenu === 'function') closeStartMenu();
+            layout();
+            stopAnimations();
+            setLabel(false);
+            lock.classList.add('is-zooming', 'is-inside');
+            lock.hidden = false;
+            setBehind(true);
+            startTick();
+            play(realScreen, [{ transform: 'translateY(-100%)' }, { transform: 'none' }],
+                { duration: 650, easing: 'cubic-bezier(.3, 0, .2, 1)' })
+                .then(function () { return new Promise(function (r) { setTimeout(r, 350); }); })
+                .then(function () {
+                    const radius = getComputedStyle(screen).borderTopLeftRadius;
+                    const back = { duration: 1400, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'both' };
+                    const anims = [
+                        play(world, [{ transform: ZERO }, { transform: camString(cam) }], back),
+                        play(screen, [{ borderRadius: '0px' }, { borderRadius: radius }], back)
+                    ];
+                    lock.classList.remove('is-inside');
+                    return Promise.all(anims);
+                })
+                .then(function () {
+                    stopAnimations();
+                    lock.classList.remove('is-zooming');
+                    state = 'outside';
+                    listen(true);
+                    enterBtn.focus({ preventScroll: true, focusVisible: false });
+                });
+        }
+
+        document.querySelectorAll('[data-lock]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) { e.preventDefault(); relock(); });
+        });
+        window.lockScreen = relock;
+
+        // Une fois par session à l'arrivée ; jamais sur un lien direct vers une fenêtre
+        if (storage.get('noanos-unlocked') || hashTargetsWindow()) {
+            lock.hidden = true;
+            finishBoot();
+            return;
+        }
         layout();
-        behind.forEach(function (el) { el.inert = true; });
+        setBehind(true);
         lock.hidden = false;
-        lock.addEventListener('click', onClick);
-        document.addEventListener('keydown', onKey, true);
+        state = 'outside';
+        startTick();
+        listen(true);
         enterBtn.focus({ preventScroll: true, focusVisible: false });
-        animate(lock.querySelector('.lock-room'), [{ opacity: 0 }, { opacity: 1 }], { duration: 900 });
+        play(room, [{ opacity: 0 }, { opacity: 1 }], { duration: 900 });
     }
 
     /* ---------- RECHERCHE (CTRL + K) ---------- */
@@ -1003,5 +1069,5 @@
     }
     window.addEventListener('hashchange', openWindowFromHash);
 
-    runLock();
+    setupLock();
 })();

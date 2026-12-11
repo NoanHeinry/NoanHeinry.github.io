@@ -38,6 +38,7 @@
             ['echo <text>', 'print some text'],
             ['history', 'previous commands'],
             ['lang', 'switch to French'],
+            ['lock', 'back to the lock screen'],
             ['clear', 'clear the screen'],
             ['exit', 'close the terminal']
         ],
@@ -67,6 +68,7 @@
             ['echo <texte>', 'afficher un texte'],
             ['history', 'commandes précédentes'],
             ['lang', 'passer en anglais'],
+            ['lock', 'revenir à l’écran verrouillé'],
             ['clear', 'effacer l’écran'],
             ['exit', 'fermer le terminal']
         ],
@@ -199,11 +201,13 @@
             history.forEach(function (h, i) { print(String(i + 1).padStart(3, ' ') + '  ' + h); });
         },
         lang: function () { window.location.href = OTHER_LANG + '#terminal'; },
+        lock: function () { if (window.lockScreen) window.lockScreen(); },
         clear: function () { out.textContent = ''; },
         exit: function () { window.closeWindow('terminal'); },
         sudo: function () { print(T.sudo, 'term-error'); }
     };
     COMMANDS.cls = COMMANDS.clear;
+    COMMANDS.verrouiller = COMMANDS.lock;
     COMMANDS.aide = COMMANDS.help;
 
     function run(raw) {
