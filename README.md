@@ -17,7 +17,7 @@ Portfolio en ligne au style « système d'exploitation » : **https://noanheinry
 | `404.html` | Page d'erreur au style NoanOS, servie par GitHub Pages pour toute adresse inconnue |
 | `documents/` | CV et présentations de projets (PDF) |
 | `fonts/` | Polices du site (Space Mono, Red Hat Text, Inter, Geist Mono) et leurs licences |
-| `images/` | Photos, captures de projets et images d'aperçu pour le partage (`og-image.jpg`, `og-image-en.jpg`) |
+| `images/` | Photos, captures de projets et images d'aperçu pour le partage (`og-noanos.jpg`, `og-noanos-en.jpg`) |
 
 ## Astuces
 
