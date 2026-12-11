@@ -42,6 +42,16 @@
     font-display: swap;
 }
 
+/* Grand « NOANOS » du fond : Inter Bold réduit aux lettres N, O, A, S, avec les contours
+   superposés fusionnés, pour que le contour ne dessine pas de traits à l'intérieur des lettres */
+@font-face {
+    font-family: 'NoanOS Outline';
+    src: url('fonts/inter-noanos-outline.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: block;
+}
+
 /* Étiquettes et code : Geist Mono */
 @font-face {
     font-family: 'Geist Mono';
@@ -205,7 +215,7 @@ h1, h2, h3,
     top: 50%;
     transform: translate(-50%, -50%);
     margin-left: 0.15em;
-    font: 700 11.5vw/1 'Inter', sans-serif;
+    font: 700 11.5vw/1 'NoanOS Outline', 'Inter', sans-serif;
     letter-spacing: 0.3em;
     white-space: nowrap;
     color: transparent;
