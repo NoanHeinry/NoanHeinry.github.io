@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
-    <link rel="stylesheet" href="style.css?v=20261211r" />
+    <link rel="stylesheet" href="style.css?v=20261212a" />
 </head>
 
 <body>
@@ -892,18 +892,16 @@
             <div class="window-content but-container">
                 <h2 class="doc-title"><i class="fa-solid fa-graduation-cap"></i> BUT Informatique : suivi des
                     compétences</h2>
-                <p class="but-intro">Mon auto-évaluation d'octobre 2026, après le stage. Ouvre une compétence pour voir le détail et les preuves.</p>
-                <p class="but-legend" aria-label="Niveaux"><span class="lvl lvl-ok">Acquis</span> je le fais seul et je
-                    peux le montrer<span class="but-legend-sep"></span><span class="lvl lvl-wip">En cours</span> déjà
-                    pratiqué, à consolider</p>
+                <p class="but-intro">Mon auto-évaluation de décembre 2026, en 3e année (parcours A : réalisation d’applications). Ouvre une compétence pour voir le détail et les preuves.</p>
+                <p class="but-legend" aria-label="Niveaux"><span class="lvl lvl-ok">Acquis</span> je le fais seul et je peux le montrer<span class="but-legend-sep"></span><span class="lvl lvl-wip">En cours</span> déjà pratiqué, à consolider<span class="but-legend-sep"></span><span class="lvl lvl-todo">À développer</span> pas encore pratiqué</p>
 
                 <details class="but-section">
                     <summary class="but-summary">
                         <div class="but-head">
-                        <h3>Compétence 1 : Réaliser</h3>
-                        <span class="but-score">3 acquis · 1 en cours</span>
-                    </div>
-                        <span class="but-subtitle">Partir des exigences et aller jusqu’à une application complète</span>
+                            <h3>Compétence 1 : Réaliser</h3>
+                            <span class="but-score">2 acquis · 1 en cours</span>
+                        </div>
+                        <span class="but-subtitle">Niveau 3 : adapter des applications sur un ensemble de supports (embarqué, web, mobile, IoT…)</span>
                     </summary>
                     <table class="but-table">
                         <thead>
@@ -916,72 +914,22 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row">AC1 — Spécifications</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Traduire un besoin en spécifications : cahier des charges d’EcoGest
-                                    UM rédigé selon la norme IEEE 830, tickets clients analysés et découpés pendant le
-                                    stage.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"><i
-                                                    class="fa-solid fa-briefcase"></i> Stage chez R2</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC2 — Accessibilité et ergonomie</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Concevoir des interfaces claires et accessibles : hiérarchie des
-                                    titres de r2.fr refaite, menu responsive de Yao.bzh, critères ergonomiques appliqués
-                                    à EcoGest UM.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage" data-focus="mission-r2"><i
-                                                    class="fa-solid fa-briefcase"></i> r2.fr (stage)</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage" data-focus="mission-yao"><i
-                                                    class="fa-solid fa-video"></i> Yao.bzh (stage)</a></li>
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC3 — Conception</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Organiser le code en couches : architecture MVC d’EcoGest UM
-                                    (routeur, contrôleurs, modèles, vues) et blocs Gutenberg structurés en MVC chez R2.
-                                </td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage" data-focus="mission-r2"><i
-                                                    class="fa-solid fa-briefcase"></i> r2.fr (stage)</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC4 — Tests</th>
+                                <th scope="row"><span class="ac-code">AC31.01</span> Choisir et implémenter les architectures adaptées</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Tests automatisés sur Parquet et recette en préproduction avant
-                                    chaque mise en ligne chez R2. Prochaine étape : mesurer la couverture et lancer les
-                                    tests en intégration continue.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="https://github.com/NoanHeinry/parquet-nba"
-                                                target="_blank" rel="noopener noreferrer"><i
-                                                    class="fa-brands fa-github"></i> Code de Parquet</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="stage-methods"><i
-                                                    class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a>
-                                        </li>
-                                    </ul>
-                                </td>
+                                <td class="but-what">Architecture découplée pour Spot (WordPress sert une API REST, React affiche le site) ; Parquet sur le web et en application Android (PWA) ; TrachVR sur casque de réalité virtuelle. Prochaine étape : justifier mes choix d’architecture par écrit.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot (stage)</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i> Parquet</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li></ul></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="ac-code">AC31.02</span> Faire évoluer une application existante</th>
+                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
+                                <td class="but-what">Refonte SEO et nouveaux blocs Gutenberg sur r2.fr, un site déjà en production ; nouvelles fonctions ajoutées à Parquet sans casser l’existant.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="mission-r2"><i class="fa-solid fa-briefcase"></i> r2.fr (stage)</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i> Parquet</a></li></ul></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="ac-code">AC31.03</span> Intégrer des solutions dans un environnement de production</th>
+                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
+                                <td class="but-what">Mises en ligne chez R2 : préproduction puis production, déploiement continu avec GitHub Actions et rsync ; Parquet déployé automatiquement après ses tests.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="stage-methods"><i class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a></li><li><a class="proof" href="https://github.com/NoanHeinry/parquet-nba" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code de Parquet</a></li></ul></td>
                             </tr>
                         </tbody>
                     </table>
@@ -990,11 +938,10 @@
                 <details class="but-section">
                     <summary class="but-summary">
                         <div class="but-head">
-                        <h3>Compétence 2 : Optimiser</h3>
-                        <span class="but-score">4 en cours</span>
-                    </div>
-                        <span class="but-subtitle">Sélectionner les algorithmes adéquats pour répondre à un problème
-                        donné</span>
+                            <h3>Compétence 2 : Optimiser</h3>
+                            <span class="but-score">3 en cours</span>
+                        </div>
+                        <span class="but-subtitle">Niveau 3 : analyser et optimiser des applications</span>
                     </summary>
                     <table class="but-table">
                         <thead>
@@ -1007,67 +954,22 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row">AC1 — Structures de données</th>
+                                <th scope="row"><span class="ac-code">AC32.01</span> Anticiper les résultats de diverses métriques (temps d’exécution, occupation mémoire, montée en charge…)</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Choisir la structure selon l’usage : représentation de la grille du
-                                    Jeu de la vie, cache SQLite des données NBA dans Parquet.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-life"><i class="fa-solid fa-dna"></i> Jeu de la vie</a>
-                                        </li>
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i>
-                                                Parquet</a></li>
-                                    </ul>
-                                </td>
+                                <td class="but-what">Tests de charge avec JMeter ; banc d’essai qui compare les temps de six algorithmes du voyageur de commerce. Prochaine étape : prévoir les résultats avant de les mesurer.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li></ul></td>
                             </tr>
                             <tr>
-                                <th scope="row">AC2 — Algorithmes</th>
+                                <th scope="row"><span class="ac-code">AC32.02</span> Profiler, analyser et justifier le comportement d’un code existant</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Pagination côté serveur pour plus de 1 800 projets sur Spot :
-                                    recherche et navigation devenues instantanées. Prochaine étape : formaliser
-                                    l’analyse de complexité.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot
-                                                (stage)</a></li>
-                                    </ul>
-                                </td>
+                                <td class="but-what">Lenteur de Spot analysée puis corrigée par une pagination côté serveur (plus de 1 800 projets) ; audits Lighthouse CI sur l’application du projet qualité.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot (stage)</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li></ul></td>
                             </tr>
                             <tr>
-                                <th scope="row">AC3 — Sécurité</th>
+                                <th scope="row"><span class="ac-code">AC32.03</span> Choisir et utiliser des bibliothèques et méthodes dédiées au domaine d’application (imagerie, immersion, intelligence artificielle, jeux vidéos, parallélisme, calcul formel…)</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Authentification sécurisée sur EcoGest UM : mots de passe hachés,
-                                    sessions propres à chaque rôle.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC4 — Éco-conception</th>
-                                <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Limiter les ressources consommées : cache SQLite pour éviter les
-                                    appels répétés à l’API dans Parquet, pagination côté serveur chez R2, portfolio sans
-                                    framework ni étape de build.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i>
-                                                Parquet</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot
-                                                (stage)</a></li>
-                                        <li><a class="proof" href="https://github.com/NoanHeinry/NoanHeinry.github.io"
-                                                target="_blank" rel="noopener noreferrer"><i
-                                                    class="fa-brands fa-github"></i> Ce portfolio</a></li>
-                                    </ul>
-                                </td>
+                                <td class="but-what">scikit-learn pour le machine learning, Google ADK et Gemini pour un agent conversationnel, Unity pour la réalité virtuelle de TrachVR, Pygame pour le Jeu de la vie.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-life"><i class="fa-solid fa-dna"></i> Jeu de la vie</a></li></ul></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1076,10 +978,10 @@
                 <details class="but-section">
                     <summary class="but-summary">
                         <div class="but-head">
-                        <h3>Compétence 3 : Administrer</h3>
-                        <span class="but-score">2 acquis · 1 en cours</span>
-                    </div>
-                        <span class="but-subtitle">Déployer des services dans une architecture réseau</span>
+                            <h3>Compétence 6 : Collaborer</h3>
+                            <span class="but-score">3 en cours · 1 à développer</span>
+                        </div>
+                        <span class="but-subtitle">Niveau 3 : manager une équipe informatique</span>
                     </summary>
                     <table class="but-table">
                         <thead>
@@ -1092,309 +994,34 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <th scope="row">AC1 — Applications communicantes</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">API REST sur mesure entre WordPress et React pour Spot
-                                    (architecture headless), serveur Python de Parquet qui interroge une API externe et
-                                    sert les données au navigateur.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot
-                                                (stage)</a></li>
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i>
-                                                Parquet</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC2 — Déploiement</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Déploiement continu avec GitHub Actions et rsync vers Kinsta,
-                                    environnements local, préproduction et production chez R2 ; ce portfolio publié avec
-                                    GitHub Pages ; conteneurs Docker en TP.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="stage-methods"><i
-                                                    class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a>
-                                        </li>
-                                        <li><a class="proof" href="https://github.com/NoanHeinry/NoanHeinry.github.io"
-                                                target="_blank" rel="noopener noreferrer"><i
-                                                    class="fa-brands fa-github"></i> Ce portfolio</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC3 — Sécurité des services</th>
+                                <th scope="row"><span class="ac-code">AC36.01</span> Organiser et partager une veille technologique et informationnelle</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">EcoGest UM déployé sur une machine virtuelle Linux configurée
-                                    (utilisateurs, droits) ; accès encadrés aux environnements de préproduction pendant
-                                    le stage. Prochaine étape : durcir un serveur (pare-feu, HTTPS).</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="documents/EcoGestUM.pdf" target="_blank"
-                                                rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i>
-                                                Présentation EcoGest UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"><i
-                                                    class="fa-solid fa-briefcase"></i> Stage chez R2</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </details>
-
-                <details class="but-section">
-                    <summary class="but-summary">
-                        <div class="but-head">
-                        <h3>Compétence 4 : Gérer des données</h3>
-                        <span class="but-score">4 acquis</span>
-                    </div>
-                        <span class="but-subtitle">Optimiser une base de données, interagir avec une application et la
-                        sécuriser</span>
-                    </summary>
-                    <table class="but-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Apprentissage critique</th>
-                                <th scope="col">Niveau</th>
-                                <th scope="col">Ce que je sais faire</th>
-                                <th scope="col">Preuves</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">AC1 — Conception de la base</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Modèles conceptuel et logique (MCD, MLD) de la base d’EcoGest UM,
-                                    dont j’ai assuré la plus grande part ; types de contenus et champs ACF modélisés
-                                    chez R2.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage" data-focus="mission-yao"><i
-                                                    class="fa-solid fa-video"></i> Yao.bzh (stage)</a></li>
-                                    </ul>
-                                </td>
+                                <td class="but-what">Cours sur GitLab préparé et présenté en équipe, avec une comparaison d’outils avant de choisir. Prochaine étape : une veille régulière, partagée avec l’équipe.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li></ul></td>
                             </tr>
                             <tr>
-                                <th scope="row">AC2 — SQL</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Requêtes MySQL pour les réservations, l’inventaire et les tableaux
-                                    de bord d’EcoGest UM ; requêtes SQLite pour le cache de Parquet.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i>
-                                                Parquet</a></li>
-                                    </ul>
-                                </td>
+                                <th scope="row"><span class="ac-code">AC36.02</span> Identifier les enjeux de l’économie de l’innovation numérique</th>
+                                <td class="but-level"><span class="lvl lvl-todo">À développer</span></td>
+                                <td class="but-what">Pas encore de réalisation à montrer : à travailler cette année.</td>
+                                <td class="but-proofs"><span class="no-proof">—</span></td>
                             </tr>
                             <tr>
-                                <th scope="row">AC3 — Connexion à l’application</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Accès aux données isolé dans les modèles MVC d’EcoGest UM ; routes
-                                    d’API REST en JSON et import CSV en ligne de commande (WP-CLI) chez R2.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot
-                                                (stage)</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC4 — Sécurité des données</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Mots de passe hachés, sessions et droits distincts pour les trois
-                                    rôles d’EcoGest UM : étudiant, enseignant et chef de département.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </details>
-
-                <details class="but-section">
-                    <summary class="but-summary">
-                        <div class="but-head">
-                        <h3>Compétence 5 : Conduire</h3>
-                        <span class="but-score">3 acquis · 1 en cours</span>
-                    </div>
-                        <span class="but-subtitle">Gérer un projet selon les besoins métier des clients et des
-                        utilisateurs</span>
-                    </summary>
-                    <table class="but-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Apprentissage critique</th>
-                                <th scope="col">Niveau</th>
-                                <th scope="col">Ce que je sais faire</th>
-                                <th scope="col">Preuves</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">AC1 — Besoins</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Analyse des besoins des trois publics d’EcoGest UM ; demandes
-                                    clients clarifiées avec les chefs de projet chez R2.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="documents/EcoGestUM.pdf" target="_blank"
-                                                rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i>
-                                                Présentation EcoGest UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"><i
-                                                    class="fa-solid fa-briefcase"></i> Stage chez R2</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC2 — Planification</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Tickets priorisés et suivis sur Monday.com pendant le stage ;
-                                    itérations courtes et suivi des tâches sur EcoGest UM (méthode agile).</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="stage-methods"><i
-                                                    class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a>
-                                        </li>
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC3 — Communication</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Soutenance d’EcoGest UM avec support, rapport final de MorpHalla et
-                                    rapport de stage, échanges avec des interlocuteurs non techniques chez R2.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="documents/EcoGestUM.pdf" target="_blank"
-                                                rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i>
-                                                Présentation EcoGest UM</a></li>
-                                        <li><a class="proof" href="documents/Morphalla.pdf" target="_blank"
-                                                rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Rapport
-                                                MorpHalla</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC4 — Qualité</th>
+                                <th scope="row"><span class="ac-code">AC36.03</span> Guider la conduite du changement informatique au sein d’une organisation</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Recette en préproduction avant chaque mise en ligne et
-                                    refactorisation SEO de r2.fr. Prochaine étape : suivre des indicateurs de qualité
-                                    dans la durée.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage" data-focus="mission-r2"><i
-                                                    class="fa-solid fa-briefcase"></i> r2.fr (stage)</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="stage-methods"><i
-                                                    class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a>
-                                        </li>
-                                    </ul>
-                                </td>
+                                <td class="but-what">Outils de qualité mis en place dans l’équipe du projet Code Quality : ESLint, Prettier, hooks Git, branche protégée et pull requests.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li></ul></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="ac-code">AC36.04</span> Accompagner le management de projet informatique</th>
+                                <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
+                                <td class="but-what">Projets en équipe de trois (Code Quality, TrachVR) organisés en branches et pull requests relues ; tickets priorisés et suivis sur Monday.com pendant le stage.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li><li><a class="proof" href="#stage" data-open="stage" data-focus="stage-methods"><i class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a></li></ul></td>
                             </tr>
                         </tbody>
                     </table>
                 </details>
 
-                <details class="but-section">
-                    <summary class="but-summary">
-                        <div class="but-head">
-                        <h3>Compétence 6 : Collaborer</h3>
-                        <span class="but-score">4 acquis</span>
-                    </div>
-                        <span class="but-subtitle">Travailler dans une équipe informatique</span>
-                    </summary>
-                    <table class="but-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Apprentissage critique</th>
-                                <th scope="col">Niveau</th>
-                                <th scope="col">Ce que je sais faire</th>
-                                <th scope="col">Preuves</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">AC1 — Positionnement</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Trouver sa place dans une équipe : conception de la base de données
-                                    dans l’équipe de quatre d’EcoGest UM, développeur au sein du pôle tech de R2.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                        <li><a class="proof" href="#stage" data-open="stage"><i
-                                                    class="fa-solid fa-briefcase"></i> Stage chez R2</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC2 — Communication en équipe</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Points d’équipe et échanges sur Slack avec les chefs de projet et
-                                    le pôle création pendant onze semaines ; travail partagé avec Git et GitHub.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"><i
-                                                    class="fa-solid fa-briefcase"></i> Stage chez R2</a></li>
-                                        <li><a class="proof" href="#projects" data-open="projects"
-                                                data-focus="proj-ecogest"><i class="fa-solid fa-leaf"></i> EcoGest
-                                                UM</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC3 — Organisation</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Gestion autonome de mes tickets au rythme des demandes clients ;
-                                    branches Git et livraisons organisées (préproduction puis production).</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"
-                                                data-focus="stage-methods"><i
-                                                    class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a>
-                                        </li>
-                                    </ul>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">AC4 — Attitude</th>
-                                <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Autonomie et initiative sur trois plateformes en production, à
-                                    l’écoute des retours de mon maître de stage.</td>
-                                <td class="but-proofs">
-                                    <ul class="proof-list">
-                                        <li><a class="proof" href="#stage" data-open="stage"><i
-                                                    class="fa-solid fa-briefcase"></i> Stage chez R2</a></li>
-                                    </ul>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </details>
+                <p class="but-note">Dans le parcours A, les compétences Administrer, Gérer des données et Conduire s’arrêtent au niveau 2 : je les ai travaillées en 2e année.</p>
             </div>
         </div>
 
@@ -1515,9 +1142,9 @@
         <button type="button" class="task-btn lock-btn" data-lock aria-label="Verrouiller" data-tip="Verrouiller"><svg class="lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
     </div>
 
-    <script src="script.js?v=20261211r"></script>
-    <script src="life.js?v=20261211r"></script>
-    <script src="terminal.js?v=20261211r"></script>
+    <script src="script.js?v=20261212a"></script>
+    <script src="life.js?v=20261212a"></script>
+    <script src="terminal.js?v=20261212a"></script>
 </body>
 
 </html>

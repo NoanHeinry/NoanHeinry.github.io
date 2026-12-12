@@ -1564,6 +1564,33 @@ a.mission-link:hover {
     border: 1px solid rgba(242, 182, 95, 0.35);
 }
 
+.lvl-todo {
+    color: var(--text-3);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-strong);
+}
+
+/* Code officiel de l'apprentissage critique (AC31.01…) */
+.ac-code {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.no-proof {
+    color: var(--text-3);
+}
+
+.window-content .but-note {
+    margin: 4px 0 0;
+    max-width: none;
+    font-size: var(--fs-sm);
+    color: var(--text-3);
+}
+
 /* Preuves : liens vers les projets, le stage ou les documents */
 .window-content .proof-list {
     display: flex;
