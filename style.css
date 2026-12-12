@@ -1521,7 +1521,25 @@ a.mission-link:hover {
 }
 
 .but-table .but-proofs {
-    width: 25%;
+    width: 34%;
+}
+
+/* Preuves : une petite phrase, puis le projet lié */
+.window-content .but-proofs .proof-list {
+    gap: 12px;
+}
+
+.window-content .proof-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.proof-text {
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+    color: var(--text-2);
 }
 
 .but-table tbody tr {
@@ -3127,6 +3145,10 @@ body.is-ready .taskbar {
     .window-content .proof-list {
         flex-direction: row;
         flex-wrap: wrap;
+    }
+
+    .window-content .but-proofs .proof-list {
+        flex-direction: column;
     }
 
     /* Barre des tâches : dock d'icônes */

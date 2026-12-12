@@ -32,7 +32,7 @@
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
-    <link rel="stylesheet" href="style.css?v=20261212a" />
+    <link rel="stylesheet" href="style.css?v=20261212b" />
 </head>
 
 <body>
@@ -908,7 +908,7 @@
                             <tr>
                                 <th scope="col">Apprentissage critique</th>
                                 <th scope="col">Niveau</th>
-                                <th scope="col">Ce que je sais faire</th>
+                                <th scope="col">Ce que ça demande</th>
                                 <th scope="col">Preuves</th>
                             </tr>
                         </thead>
@@ -916,20 +916,20 @@
                             <tr>
                                 <th scope="row"><span class="ac-code">AC31.01</span> Choisir et implémenter les architectures adaptées</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Architecture découplée pour Spot (WordPress sert une API REST, React affiche le site) ; Parquet sur le web et en application Android (PWA) ; TrachVR sur casque de réalité virtuelle. Prochaine étape : justifier mes choix d’architecture par écrit.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot (stage)</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i> Parquet</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li></ul></td>
+                                <td class="but-what but-desc">Choisir la bonne organisation de l’application (couches, client-serveur, API…) selon le support visé et ses contraintes, puis la mettre en place.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Architecture découplée : WordPress fournit une API REST, React affiche le site.</span><a class="proof" href="#stage" data-open="stage" data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot (stage)</a></li><li class="proof-item"><span class="proof-text">La même application sur le web et sur Android, installable (PWA).</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i> Parquet</a></li><li class="proof-item"><span class="proof-text">Une application pensée pour un casque de réalité virtuelle.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li></ul></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC31.02</span> Faire évoluer une application existante</th>
                                 <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Refonte SEO et nouveaux blocs Gutenberg sur r2.fr, un site déjà en production ; nouvelles fonctions ajoutées à Parquet sans casser l’existant.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="mission-r2"><i class="fa-solid fa-briefcase"></i> r2.fr (stage)</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i> Parquet</a></li></ul></td>
+                                <td class="but-what but-desc">Reprendre une application déjà en service pour la corriger ou l’enrichir, en comprenant le code existant et sans casser ce qui marche.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Refonte SEO et nouveaux blocs Gutenberg sur un site déjà en production.</span><a class="proof" href="#stage" data-open="stage" data-focus="mission-r2"><i class="fa-solid fa-briefcase"></i> r2.fr (stage)</a></li><li class="proof-item"><span class="proof-text">De nouvelles fonctions ajoutées au fil des versions sans casser l’existant.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-parquet"><i class="fa-solid fa-basketball"></i> Parquet</a></li></ul></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC31.03</span> Intégrer des solutions dans un environnement de production</th>
                                 <td class="but-level"><span class="lvl lvl-ok">Acquis</span></td>
-                                <td class="but-what">Mises en ligne chez R2 : préproduction puis production, déploiement continu avec GitHub Actions et rsync ; Parquet déployé automatiquement après ses tests.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="stage-methods"><i class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a></li><li><a class="proof" href="https://github.com/NoanHeinry/parquet-nba" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code de Parquet</a></li></ul></td>
+                                <td class="but-what but-desc">Mettre une application en ligne pour de vrais utilisateurs : environnements, déploiement, configuration, et vérifier qu’elle fonctionne une fois en production.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Préproduction puis production, déploiement continu avec GitHub Actions et rsync.</span><a class="proof" href="#stage" data-open="stage" data-focus="stage-methods"><i class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a></li><li class="proof-item"><span class="proof-text">Déploiement automatique une fois les tests passés.</span><a class="proof" href="https://github.com/NoanHeinry/parquet-nba" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code de Parquet</a></li></ul></td>
                             </tr>
                         </tbody>
                     </table>
@@ -948,7 +948,7 @@
                             <tr>
                                 <th scope="col">Apprentissage critique</th>
                                 <th scope="col">Niveau</th>
-                                <th scope="col">Ce que je sais faire</th>
+                                <th scope="col">Ce que ça demande</th>
                                 <th scope="col">Preuves</th>
                             </tr>
                         </thead>
@@ -956,20 +956,20 @@
                             <tr>
                                 <th scope="row"><span class="ac-code">AC32.01</span> Anticiper les résultats de diverses métriques (temps d’exécution, occupation mémoire, montée en charge…)</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Tests de charge avec JMeter ; banc d’essai qui compare les temps de six algorithmes du voyageur de commerce. Prochaine étape : prévoir les résultats avant de les mesurer.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li></ul></td>
+                                <td class="but-what but-desc">Estimer à l’avance le temps d’exécution, la mémoire utilisée ou la tenue sous forte charge, puis le vérifier en mesurant.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Tests de charge avec JMeter et banc d’essai qui compare six algorithmes du voyageur de commerce.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li></ul></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC32.02</span> Profiler, analyser et justifier le comportement d’un code existant</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Lenteur de Spot analysée puis corrigée par une pagination côté serveur (plus de 1 800 projets) ; audits Lighthouse CI sur l’application du projet qualité.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#stage" data-open="stage" data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot (stage)</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li></ul></td>
+                                <td class="but-what but-desc">Mesurer où un programme perd du temps ou des ressources, comprendre pourquoi et justifier les corrections apportées.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Lenteur analysée puis corrigée par une pagination côté serveur (plus de 1 800 projets).</span><a class="proof" href="#stage" data-open="stage" data-focus="mission-spot"><i class="fa-solid fa-gauge-high"></i> Spot (stage)</a></li><li class="proof-item"><span class="proof-text">Audits de performance Lighthouse CI sur l’application.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li></ul></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC32.03</span> Choisir et utiliser des bibliothèques et méthodes dédiées au domaine d’application (imagerie, immersion, intelligence artificielle, jeux vidéos, parallélisme, calcul formel…)</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">scikit-learn pour le machine learning, Google ADK et Gemini pour un agent conversationnel, Unity pour la réalité virtuelle de TrachVR, Pygame pour le Jeu de la vie.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-life"><i class="fa-solid fa-dna"></i> Jeu de la vie</a></li></ul></td>
+                                <td class="but-what but-desc">Connaître les outils propres à un domaine (IA, réalité virtuelle, jeu vidéo…) et savoir s’en servir plutôt que de tout recoder.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">scikit-learn pour le machine learning, Google ADK et Gemini pour un agent conversationnel.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li><li class="proof-item"><span class="proof-text">Unity pour la réalité virtuelle.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li><li class="proof-item"><span class="proof-text">Pygame pour l’affichage et l’animation.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-life"><i class="fa-solid fa-dna"></i> Jeu de la vie</a></li></ul></td>
                             </tr>
                         </tbody>
                     </table>
@@ -988,7 +988,7 @@
                             <tr>
                                 <th scope="col">Apprentissage critique</th>
                                 <th scope="col">Niveau</th>
-                                <th scope="col">Ce que je sais faire</th>
+                                <th scope="col">Ce que ça demande</th>
                                 <th scope="col">Preuves</th>
                             </tr>
                         </thead>
@@ -996,26 +996,26 @@
                             <tr>
                                 <th scope="row"><span class="ac-code">AC36.01</span> Organiser et partager une veille technologique et informationnelle</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Cours sur GitLab préparé et présenté en équipe, avec une comparaison d’outils avant de choisir. Prochaine étape : une veille régulière, partagée avec l’équipe.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li></ul></td>
+                                <td class="but-what but-desc">Se tenir à jour sur les technologies et l’actualité du métier, organiser cette veille et la partager avec l’équipe.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Cours sur GitLab préparé et présenté en équipe, après une comparaison d’outils.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-but3"><i class="fa-solid fa-flask"></i> TP de 3e année</a></li></ul></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC36.02</span> Identifier les enjeux de l’économie de l’innovation numérique</th>
                                 <td class="but-level"><span class="lvl lvl-todo">À développer</span></td>
-                                <td class="but-what">Pas encore de réalisation à montrer : à travailler cette année.</td>
-                                <td class="but-proofs"><span class="no-proof">—</span></td>
+                                <td class="but-what but-desc">Comprendre comment l’innovation numérique crée de la valeur : modèles économiques, financement, marché et effets sur les organisations.</td>
+                                <td class="but-proofs"><span class="no-proof">Pas encore de preuve : à travailler cette année.</span></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC36.03</span> Guider la conduite du changement informatique au sein d’une organisation</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Outils de qualité mis en place dans l’équipe du projet Code Quality : ESLint, Prettier, hooks Git, branche protégée et pull requests.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li></ul></td>
+                                <td class="but-what but-desc">Accompagner une équipe ou une entreprise qui change d’outils ou de pratiques : expliquer, montrer et faire adopter.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">ESLint, Prettier, hooks Git, branche protégée et pull requests mis en place dans l’équipe.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li></ul></td>
                             </tr>
                             <tr>
                                 <th scope="row"><span class="ac-code">AC36.04</span> Accompagner le management de projet informatique</th>
                                 <td class="but-level"><span class="lvl lvl-wip">En cours</span></td>
-                                <td class="but-what">Projets en équipe de trois (Code Quality, TrachVR) organisés en branches et pull requests relues ; tickets priorisés et suivis sur Monday.com pendant le stage.</td>
-                                <td class="but-proofs"><ul class="proof-list"><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li><li><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li><li><a class="proof" href="#stage" data-open="stage" data-focus="stage-methods"><i class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a></li></ul></td>
+                                <td class="but-what but-desc">Aider à piloter un projet informatique : planning, répartition des tâches, suivi et communication dans l’équipe.</td>
+                                <td class="but-proofs"><ul class="proof-list"><li class="proof-item"><span class="proof-text">Projet à trois organisé en branches et pull requests relues.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-trachvr"><i class="fa-solid fa-vr-cardboard"></i> TrachVR</a></li><li class="proof-item"><span class="proof-text">Travail à trois avec pull requests et Conventional Commits.</span><a class="proof" href="#projects" data-open="projects" data-focus="proj-quality"><i class="fa-solid fa-clipboard-check"></i> Code Quality &amp; Testing</a></li><li class="proof-item"><span class="proof-text">Tickets priorisés et suivis sur Monday.com.</span><a class="proof" href="#stage" data-open="stage" data-focus="stage-methods"><i class="fa-solid fa-screwdriver-wrench"></i> Méthodes du stage</a></li></ul></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1142,9 +1142,9 @@
         <button type="button" class="task-btn lock-btn" data-lock aria-label="Verrouiller" data-tip="Verrouiller"><svg class="lock-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
     </div>
 
-    <script src="script.js?v=20261212a"></script>
-    <script src="life.js?v=20261212a"></script>
-    <script src="terminal.js?v=20261212a"></script>
+    <script src="script.js?v=20261212b"></script>
+    <script src="life.js?v=20261212b"></script>
+    <script src="terminal.js?v=20261212b"></script>
 </body>
 
 </html>
